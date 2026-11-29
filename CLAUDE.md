@@ -273,7 +273,7 @@ The Cloudflare Worker entry point for hosted deployment. Key configuration:
 
 ### CMS chaining
 
-stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@18` subprocess (`config/mcp-servers.ts`); a
+stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@17` subprocess (`config/mcp-servers.ts`); a
 Worker can't spawn one, so `worker.ts` chains `@umbraco-cms/mcp-dev` **in-process** with
 `registerChainedTools` from `@umbraco-cms/mcp-hosted`. Same `cms--` prefix, and admin
 readonly/mode/slice settings apply to them too.
@@ -295,7 +295,7 @@ the demo site plus `@modelcontextprotocol/inspector` pinned at `1.0.1`, as in th
 1.0.x releases drop the Inspector's proxy settings on the OAuth callback and never reconnect.
 
 - `@umbraco-cms/mcp-dev` is a **devDependency**: only the Worker bundle uses it, and wrangler builds
-  that from a checkout. Keep its major on this line's Umbraco major (`^18` here, `^17` on `v17/dev`).
+  that from a checkout. Keep its major on this line's Umbraco major (`^17` here, `^18` on `dev`).
 - It must share **one copy** of `@umbraco-cms/mcp-server-sdk` and `@umbraco-cms/mcp-hosted` with
   this package. The hosted library puts the signed-in user's token on its SDK client; a second,
   nested SDK copy under `mcp-dev` would send every CMS call without it. After bumping either,
