@@ -215,13 +215,54 @@ Rules:
 
 ## Hosted Worker (`src/worker.ts`)
 
-The template includes a Cloudflare Worker entry point for hosted deployment. Key configuration:
+The Cloudflare Worker entry point for hosted deployment. Key configuration:
 
 - `McpAgent.serve("/mcp", { binding: "MCP_AGENT" })` — use `.serve()` for Streamable HTTP (NOT `.mount()` which is SSE)
 - `new_sqlite_classes` in `wrangler.toml` migrations (agents library requires SQLite-backed DOs)
 - `.dev.vars` — local secrets including `UMBRACO_SERVER_URL` for self-signed cert workaround
 - Umbraco needs the Worker registered as an authorization_code OpenIdDict client via a C# Composer (backoffice UI only supports client_credentials)
-- Registered OAuth client ID: `umbraco-back-office-hosted-mcp` (via `McpOAuthComposer.cs`) — must match `UMBRACO_OAUTH_CLIENT_ID` in `.dev.vars`
+- Local OAuth client ID: `umbraco-back-office-hosted-mcp` (via `demo-site/McpOAuthComposer.cs`) — must match `UMBRACO_OAUTH_CLIENT_ID` in `.dev.vars`
+- Umbraco Cloud OAuth client ID: `umbraco-automate-developer-mcp-hosted` (`siteRouting` in `worker.ts`; the
+  `Umbraco.Mcp.HostedAuth` package's `umbraco-{product}-{variant}-mcp-hosted` convention). Every
+  Cloud project the Worker serves must register it. Automate has a single MCP (no separate editor
+  MCP), and, like Forms, uses the `developer` variant.
+
+### CMS chaining
+
+stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@18` subprocess (`config/mcp-servers.ts`); a
+Worker can't spawn one, so `worker.ts` chains `@umbraco-cms/mcp-dev` **in-process** with
+`registerChainedTools` from `@umbraco-cms/mcp-hosted`. Same `cms--` prefix, and admin
+readonly/mode/slice settings apply to them too.
+
+The consent screen matches the CMS editor MCP: `worker.ts` leaves `enableConsentToolSelection`
+unset, so `ENABLE_CONSENT_TOOL_SELECTION` decides and it's **off** by default. No tool checkboxes,
+and every Automate and CMS tool is registered. Don't hardcode the option either way, or the env var
+can't turn it on. With it on, the CMS modes get their own section and are **opt-in**
+(`@umbraco-cms/mcp-hosted` behaviour): only the CMS modes ticked (`cms:<mode>`) are registered,
+and ticking only CMS modes leaves out the Automate tools.
+
+`DISABLE_MCP_CHAINING=true` works on the Worker as on stdio: `init()` skips loading `mcp-dev` and
+`registerChainedTools` (`isCmsChainingDisabled` in `worker.ts`), so only Automate tools are
+registered. With tool selection on, the consent screen still lists the CMS modes, because the
+library builds that section from `chainedServers` once at startup; ticking them adds nothing.
+
+The hosted E2E test (`tests/hosted-e2e/`) covers both screens and the chaining switch, and needs
+the demo site plus `@modelcontextprotocol/inspector` pinned at `1.0.1`, as in the CMS repos: newer
+1.0.x releases drop the Inspector's proxy settings on the OAuth callback and never reconnect.
+
+- `@umbraco-cms/mcp-dev` is a **devDependency**: only the Worker bundle uses it, and wrangler builds
+  that from a checkout. Keep its major on this line's Umbraco major (`^18` here, `^17` on `v17/dev`).
+- It must share **one copy** of `@umbraco-cms/mcp-server-sdk` and `@umbraco-cms/mcp-hosted` with
+  this package. The hosted library puts the signed-in user's token on its SDK client; a second,
+  nested SDK copy under `mcp-dev` would send every CMS call without it. After bumping either,
+  `npm ls @umbraco-cms/mcp-server-sdk` must show `deduped` under `mcp-dev`. Both release lines stay
+  on the same SDK version (`1.1.x`).
+- Its collections are imported **on first use**, not at module scope (`umbraco-api/cms-collections-loader.ts`):
+  importing them builds every CMS tool's schemas, and Cloudflare caps Worker startup at 1 s of CPU.
+  `src/__tests__/startup-imports.test.ts` fails on a static import of `mcp-dev` in `worker.ts`.
+- Don't call mcp-dev's `setUmbracoVersion` — it's a module-level global, and one Worker serves many
+  sites; the hosted library passes the connected version per request instead. File-path uploads stay
+  off (mcp-dev's default), since a Worker has no filesystem.
 - `expectedUmbracoMajor: UMBRACO_TARGET_MAJOR` in the `options` object wires the version-mismatch check into every request (`env.UMBRACO_EXPECTED_MAJOR` overrides it, mirroring stdio's `UMBRACO_EXPECTED_MAJOR`). Checked fresh per request via a request-scoped `VersionCheckService` and folded into that request's `instructions` — deliberately **not** wired through `configureVersionCheckHook()`, since that hook is a module-level singleton shared by every request in the Worker isolate and would leak one user's/site's mismatch state into another's tool calls (see `createPerRequestServer` in `@umbraco-cms/mcp-hosted`)
 
 Run locally: `npx wrangler dev --port 8787`
