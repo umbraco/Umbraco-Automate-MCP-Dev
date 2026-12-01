@@ -7,7 +7,8 @@
  * a feature on Automate 17.4, so every gate looks up the minimum for the connected major.
  *
  * Minimums were read from the published Umbraco.Automate packages (runtime assemblies and
- * backoffice client sources) for every 17.x and 18.x release.
+ * backoffice client sources) for every 17.x and 18.x release. Automate 19 shipped with all of
+ * them, so its column is 19.0.0 (prereleases such as 19.0.0-rc1 compare as 19.0.0).
  */
 
 import {
@@ -22,13 +23,13 @@ export const AUTOMATE_FEATURE_MIN_VERSIONS = {
    * "approved" / "rejected" outputs on Request Approval. Before them the step has one
    * plain output that runs on approval, and a rejection fails the run.
    */
-  approvalOutcomes: { 17: "17.2.0", 18: "18.2.0" },
+  approvalOutcomes: { 17: "17.2.0", 18: "18.2.0", 19: "19.0.0" },
   /** A "done" output on While/ForEach/Parallel that runs once after the container. */
-  containerDone: { 17: "17.3.0", 18: "18.3.0" },
+  containerDone: { 17: "17.3.0", 18: "18.3.0", 19: "19.0.0" },
   /** GET /automations/{id}/webhook-url. */
-  webhookUrlEndpoint: { 17: "17.4.0", 18: "18.4.0" },
+  webhookUrlEndpoint: { 17: "17.4.0", 18: "18.4.0", 19: "19.0.0" },
   /** TriggerItemResponseModel.supportsManualRun. */
-  triggerSupportsManualRun: { 17: "17.4.0", 18: "18.4.0" },
+  triggerSupportsManualRun: { 17: "17.4.0", 18: "18.4.0", 19: "19.0.0" },
 } as const satisfies Record<string, Record<number, string>>;
 
 export type AutomateFeature = keyof typeof AUTOMATE_FEATURE_MIN_VERSIONS;
@@ -69,7 +70,7 @@ export function minimumAutomateVersion(feature: AutomateFeature, version: string
   return minimum?.replace(/\.0$/, "");
 }
 
-/** "17.3+ (Umbraco 17) / 18.3+ (Umbraco 18)" - for messages that don't know the installed version. */
+/** "17.3+ (Umbraco 17) / 18.3+ (Umbraco 18) / 19.0+ (Umbraco 19)" - for messages that don't know the installed version. */
 export function describeMinimumAutomateVersion(feature: AutomateFeature): string {
   return Object.entries(AUTOMATE_FEATURE_MIN_VERSIONS[feature] as Record<number, string>)
     .map(([major, version]) => `${version.replace(/\.0$/, "")}+ (Umbraco ${major})`)
