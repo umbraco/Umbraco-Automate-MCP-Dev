@@ -1,6 +1,6 @@
 {
   "name": "@umbraco-automate/mcp",
-  "version": "17.6.1",
+  "version": "17.6.2",
   "type": "module",
   "description": "MCP server for automate",
   "main": "dist/index.js",
