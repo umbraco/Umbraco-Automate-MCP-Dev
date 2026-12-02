@@ -302,7 +302,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -412,7 +412,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -518,7 +518,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -611,7 +611,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -708,7 +708,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -801,7 +801,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -913,7 +913,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -1008,7 +1008,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -1107,7 +1107,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -1202,7 +1202,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -1313,7 +1313,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -1413,7 +1413,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -1516,7 +1516,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -1599,7 +1599,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -1686,7 +1686,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -1776,7 +1776,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -1900,7 +1900,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -2028,7 +2028,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -2104,7 +2104,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
               "defaultValue": "Flexible",
               "description": "#uaFields_scheduledTriggerSettingsTimingDescription",
               "editorConfig": "[{ "alias": "items", "value": ["Flexible", "Precise"] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": null,
               "isRequired": true,
               "isSensitive": false,
@@ -2198,7 +2198,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -2288,7 +2288,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -2378,7 +2378,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -2468,7 +2468,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -2558,7 +2558,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -2656,7 +2656,7 @@ exports[`list-catalogue-triggers should list available trigger definitions 1`] =
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,

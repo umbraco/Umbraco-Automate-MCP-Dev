@@ -42,7 +42,9 @@ export const getAutomationsQueryParams = zod.object({
   "take": zod.coerce.number().int().default(getAutomationsQueryTakeDefault)
 })
 
+export const getAutomationsResponseItemsItemAliasMin = 1;
 
+export const getAutomationsResponseItemsItemNameMin = 1;
 
 
 
@@ -50,8 +52,8 @@ export const getAutomationsResponse = zod.object({
   "total": zod.int(),
   "items": zod.array(zod.object({
   "id": zod.guid(),
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getAutomationsResponseItemsItemAliasMin),
+  "name": zod.string().min(getAutomationsResponseItemsItemNameMin),
   "description": zod.string().nullish(),
   "workspaceId": zod.guid(),
   "groupId": zod.guid().nullish(),
@@ -66,14 +68,16 @@ export const getAutomationsResponse = zod.object({
 })
 
 
+export const postAutomationsBodyAliasMin = 1;
 
+export const postAutomationsBodyNameMin = 1;
 
 export const postAutomationsBodyStepsItemRetryIntervalRegExp = new RegExp('^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$');
 
 
 export const postAutomationsBody = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(postAutomationsBodyAliasMin),
+  "name": zod.string().min(postAutomationsBodyNameMin),
   "description": zod.string().nullish(),
   "workspaceId": zod.guid(),
   "groupId": zod.guid().nullish(),
@@ -137,15 +141,17 @@ export const getAutomationsByIdParams = zod.object({
   "id": zod.guid()
 })
 
+export const getAutomationsByIdResponseAliasMin = 1;
 
+export const getAutomationsByIdResponseNameMin = 1;
 
 export const getAutomationsByIdResponseStepsItemRetryIntervalRegExp = new RegExp('^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$');
 
 
 export const getAutomationsByIdResponse = zod.object({
   "id": zod.guid(),
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getAutomationsByIdResponseAliasMin),
+  "name": zod.string().min(getAutomationsByIdResponseNameMin),
   "description": zod.string().nullish(),
   "status": zod.enum(['Draft', 'Published', 'Unpublished']),
   "publishedVersion": zod.int().nullish(),
@@ -222,16 +228,19 @@ export const putAutomationsByIdParams = zod.object({
   "id": zod.guid()
 })
 
+export const putAutomationsByIdBodyAliasMin = 1;
 
+export const putAutomationsByIdBodyNameMin = 1;
 
 export const putAutomationsByIdBodyStepsItemRetryIntervalRegExp = new RegExp('^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$');
+export const putAutomationsByIdBodyVersionMin = 1;
 export const putAutomationsByIdBodyVersionMax = 2147483647;
 
 
 
 export const putAutomationsByIdBody = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(putAutomationsByIdBodyAliasMin),
+  "name": zod.string().min(putAutomationsByIdBodyNameMin),
   "description": zod.string().nullish(),
   "groupId": zod.guid().nullish(),
   "trigger": zod.union([zod.null(),zod.object({
@@ -285,7 +294,7 @@ export const putAutomationsByIdBody = zod.object({
   "notifyOn": zod.enum(['Never', 'Failed', 'Suspended', 'FailedOrSuspended', 'Completed', 'Recovered', 'Disabled', 'Warning', 'ReEnabled', 'Resumed', 'Rejected'])
 }))
 })]).optional(),
-  "version": zod.int().min(1).max(putAutomationsByIdBodyVersionMax)
+  "version": zod.int().min(putAutomationsByIdBodyVersionMin).max(putAutomationsByIdBodyVersionMax)
 })
 
 export const putAutomationsByIdResponse = zod.unknown()
@@ -295,14 +304,16 @@ export const getAutomationsByIdAncestorsParams = zod.object({
   "id": zod.guid()
 })
 
+export const getAutomationsByIdAncestorsResponseEntityTypeMin = 1;
 
+export const getAutomationsByIdAncestorsResponseNameMin = 1;
 
 
 
 export const getAutomationsByIdAncestorsResponseItem = zod.object({
   "id": zod.guid(),
-  "entityType": zod.string().min(1),
-  "name": zod.string().min(1),
+  "entityType": zod.string().min(getAutomationsByIdAncestorsResponseEntityTypeMin),
+  "name": zod.string().min(getAutomationsByIdAncestorsResponseNameMin),
   "parentId": zod.guid().nullish(),
   "parentEntityType": zod.string().nullish(),
   "hasChildren": zod.boolean(),
@@ -507,8 +518,11 @@ export const getAutomationsByIdRunsQueryParams = zod.object({
   "take": zod.coerce.number().int().default(getAutomationsByIdRunsQueryTakeDefault)
 })
 
+export const getAutomationsByIdRunsResponseItemsItemInitiatedByMin = 1;
 
+export const getAutomationsByIdRunsResponseItemsItemStepRunsItemActionAliasMin = 1;
 
+export const getAutomationsByIdRunsResponseItemsItemStepRunsItemLogEntriesItemMessageMin = 1;
 
 
 
@@ -521,14 +535,14 @@ export const getAutomationsByIdRunsResponse = zod.object({
   "status": zod.enum(['Pending', 'Running', 'Completed', 'Failed', 'Suspended', 'Cancelled', 'Rejected']),
   "startedUtc": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "completedUtc": zod.iso.datetime({"local":true,"offset":true}).nullish(),
-  "initiatedBy": zod.string().min(1),
+  "initiatedBy": zod.string().min(getAutomationsByIdRunsResponseItemsItemInitiatedByMin),
   "correlationId": zod.string().nullish(),
   "error": zod.string().nullish(),
   "triggerAlias": zod.string().nullish(),
   "stepRuns": zod.array(zod.object({
   "id": zod.guid(),
   "stepId": zod.guid(),
-  "actionAlias": zod.string().min(1),
+  "actionAlias": zod.string().min(getAutomationsByIdRunsResponseItemsItemStepRunsItemActionAliasMin),
   "status": zod.enum(['Pending', 'Running', 'Completed', 'Failed', 'Skipped', 'WaitingForInput', 'Sleeping', 'Rejected', 'Cancelled']),
   "startedUtc": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "completedUtc": zod.iso.datetime({"local":true,"offset":true}).nullish(),
@@ -541,7 +555,7 @@ export const getAutomationsByIdRunsResponse = zod.object({
   "logEntries": zod.array(zod.object({
   "timestampUtc": zod.iso.datetime({"local":true,"offset":true}),
   "level": zod.enum(['Debug', 'Info', 'Warning', 'Error']),
-  "message": zod.string().min(1)
+  "message": zod.string().min(getAutomationsByIdRunsResponseItemsItemStepRunsItemLogEntriesItemMessageMin)
 }))
 }))
 }))
@@ -566,11 +580,12 @@ export const getAutomationsByIdWebhookUrlParams = zod.object({
   "id": zod.guid()
 })
 
+export const getAutomationsByIdWebhookUrlResponseUrlMin = 1;
 
 
 
 export const getAutomationsByIdWebhookUrlResponse = zod.object({
-  "url": zod.string().min(1)
+  "url": zod.string().min(getAutomationsByIdWebhookUrlResponseUrlMin)
 })
 
 
@@ -578,12 +593,13 @@ export const getAutomationsGroupsByGroupIdParams = zod.object({
   "groupId": zod.guid()
 })
 
+export const getAutomationsGroupsByGroupIdResponseNameMin = 1;
 
 
 
 export const getAutomationsGroupsByGroupIdResponse = zod.object({
   "id": zod.guid(),
-  "name": zod.string().min(1),
+  "name": zod.string().min(getAutomationsGroupsByGroupIdResponseNameMin),
   "parentId": zod.guid().nullish(),
   "workspaceId": zod.guid(),
   "dateCreated": zod.iso.datetime({"local":true,"offset":true})
@@ -766,24 +782,30 @@ export const getCatalogueActionsQueryParams = zod.object({
   "workspaceId": zod.guid().optional()
 })
 
+export const getCatalogueActionsResponseAliasMin = 1;
 
+export const getCatalogueActionsResponseNameMin = 1;
 
+export const getCatalogueActionsResponseSettingsSchemaTwoFieldsItemKeyMin = 1;
 
+export const getCatalogueActionsResponseOutcomesItemKeyMin = 1;
 
+export const getCatalogueActionsResponseOutcomesItemLabelMin = 1;
 
+export const getCatalogueActionsResponseTypeMin = 1;
 
 
 
 export const getCatalogueActionsResponseItem = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getCatalogueActionsResponseAliasMin),
+  "name": zod.string().min(getCatalogueActionsResponseNameMin),
   "description": zod.string().nullish(),
   "group": zod.string().nullish(),
   "icon": zod.string().nullish(),
   "connectionTypeAlias": zod.string().nullish(),
   "settingsSchema": zod.union([zod.null(),zod.object({
   "fields": zod.array(zod.object({
-  "key": zod.string().min(1),
+  "key": zod.string().min(getCatalogueActionsResponseSettingsSchemaTwoFieldsItemKeyMin),
   "label": zod.string(),
   "description": zod.string().nullish(),
   "valueKind": zod.enum(['String', 'Scalar', 'Collection']),
@@ -806,31 +828,34 @@ export const getCatalogueActionsResponseItem = zod.object({
 }).nullish(),
   "hasDynamicOutputSchema": zod.boolean(),
   "outcomes": zod.array(zod.object({
-  "key": zod.string().min(1),
-  "label": zod.string().min(1),
+  "key": zod.string().min(getCatalogueActionsResponseOutcomesItemKeyMin),
+  "label": zod.string().min(getCatalogueActionsResponseOutcomesItemLabelMin),
   "isDefault": zod.boolean(),
   "description": zod.string().nullish()
 })),
   "hasDynamicOutcomes": zod.boolean(),
-  "type": zod.string().min(1)
+  "type": zod.string().min(getCatalogueActionsResponseTypeMin)
 })
 export const getCatalogueActionsResponse = zod.array(getCatalogueActionsResponseItem)
 
 
+export const getCatalogueConnectionTypesResponseAliasMin = 1;
 
+export const getCatalogueConnectionTypesResponseNameMin = 1;
 
+export const getCatalogueConnectionTypesResponseSettingsSchemaTwoFieldsItemKeyMin = 1;
 
 
 
 export const getCatalogueConnectionTypesResponseItem = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getCatalogueConnectionTypesResponseAliasMin),
+  "name": zod.string().min(getCatalogueConnectionTypesResponseNameMin),
   "description": zod.string().nullish(),
   "group": zod.string().nullish(),
   "icon": zod.string().nullish(),
   "settingsSchema": zod.union([zod.null(),zod.object({
   "fields": zod.array(zod.object({
-  "key": zod.string().min(1),
+  "key": zod.string().min(getCatalogueConnectionTypesResponseSettingsSchemaTwoFieldsItemKeyMin),
   "label": zod.string(),
   "description": zod.string().nullish(),
   "valueKind": zod.enum(['String', 'Scalar', 'Collection']),
@@ -852,24 +877,30 @@ export const getCatalogueConnectionTypesResponseItem = zod.object({
 export const getCatalogueConnectionTypesResponse = zod.array(getCatalogueConnectionTypesResponseItem)
 
 
+export const getCatalogueControlFlowsResponseAliasMin = 1;
 
+export const getCatalogueControlFlowsResponseNameMin = 1;
 
+export const getCatalogueControlFlowsResponseSettingsSchemaTwoFieldsItemKeyMin = 1;
 
+export const getCatalogueControlFlowsResponseOutcomesItemKeyMin = 1;
 
+export const getCatalogueControlFlowsResponseOutcomesItemLabelMin = 1;
 
+export const getCatalogueControlFlowsResponseTypeMin = 1;
 
 
 
 export const getCatalogueControlFlowsResponseItem = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getCatalogueControlFlowsResponseAliasMin),
+  "name": zod.string().min(getCatalogueControlFlowsResponseNameMin),
   "description": zod.string().nullish(),
   "group": zod.string().nullish(),
   "icon": zod.string().nullish(),
   "connectionTypeAlias": zod.string().nullish(),
   "settingsSchema": zod.union([zod.null(),zod.object({
   "fields": zod.array(zod.object({
-  "key": zod.string().min(1),
+  "key": zod.string().min(getCatalogueControlFlowsResponseSettingsSchemaTwoFieldsItemKeyMin),
   "label": zod.string(),
   "description": zod.string().nullish(),
   "valueKind": zod.enum(['String', 'Scalar', 'Collection']),
@@ -892,30 +923,33 @@ export const getCatalogueControlFlowsResponseItem = zod.object({
 }).nullish(),
   "hasDynamicOutputSchema": zod.boolean(),
   "outcomes": zod.array(zod.object({
-  "key": zod.string().min(1),
-  "label": zod.string().min(1),
+  "key": zod.string().min(getCatalogueControlFlowsResponseOutcomesItemKeyMin),
+  "label": zod.string().min(getCatalogueControlFlowsResponseOutcomesItemLabelMin),
   "isDefault": zod.boolean(),
   "description": zod.string().nullish()
 })),
   "hasDynamicOutcomes": zod.boolean(),
-  "type": zod.string().min(1)
+  "type": zod.string().min(getCatalogueControlFlowsResponseTypeMin)
 })
 export const getCatalogueControlFlowsResponse = zod.array(getCatalogueControlFlowsResponseItem)
 
 
+export const getCatalogueNotificationChannelsResponseAliasMin = 1;
 
+export const getCatalogueNotificationChannelsResponseNameMin = 1;
 
+export const getCatalogueNotificationChannelsResponseSettingsSchemaTwoFieldsItemKeyMin = 1;
 
 
 
 export const getCatalogueNotificationChannelsResponseItem = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getCatalogueNotificationChannelsResponseAliasMin),
+  "name": zod.string().min(getCatalogueNotificationChannelsResponseNameMin),
   "description": zod.string().nullish(),
   "icon": zod.string().nullish(),
   "settingsSchema": zod.union([zod.null(),zod.object({
   "fields": zod.array(zod.object({
-  "key": zod.string().min(1),
+  "key": zod.string().min(getCatalogueNotificationChannelsResponseSettingsSchemaTwoFieldsItemKeyMin),
   "label": zod.string(),
   "description": zod.string().nullish(),
   "valueKind": zod.enum(['String', 'Scalar', 'Collection']),
@@ -941,24 +975,30 @@ export const getCatalogueStepTypesQueryParams = zod.object({
   "type": zod.string().optional()
 })
 
+export const getCatalogueStepTypesResponseAliasMin = 1;
 
+export const getCatalogueStepTypesResponseNameMin = 1;
 
+export const getCatalogueStepTypesResponseSettingsSchemaTwoFieldsItemKeyMin = 1;
 
+export const getCatalogueStepTypesResponseOutcomesItemKeyMin = 1;
 
+export const getCatalogueStepTypesResponseOutcomesItemLabelMin = 1;
 
+export const getCatalogueStepTypesResponseTypeMin = 1;
 
 
 
 export const getCatalogueStepTypesResponseItem = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getCatalogueStepTypesResponseAliasMin),
+  "name": zod.string().min(getCatalogueStepTypesResponseNameMin),
   "description": zod.string().nullish(),
   "group": zod.string().nullish(),
   "icon": zod.string().nullish(),
   "connectionTypeAlias": zod.string().nullish(),
   "settingsSchema": zod.union([zod.null(),zod.object({
   "fields": zod.array(zod.object({
-  "key": zod.string().min(1),
+  "key": zod.string().min(getCatalogueStepTypesResponseSettingsSchemaTwoFieldsItemKeyMin),
   "label": zod.string(),
   "description": zod.string().nullish(),
   "valueKind": zod.enum(['String', 'Scalar', 'Collection']),
@@ -981,13 +1021,13 @@ export const getCatalogueStepTypesResponseItem = zod.object({
 }).nullish(),
   "hasDynamicOutputSchema": zod.boolean(),
   "outcomes": zod.array(zod.object({
-  "key": zod.string().min(1),
-  "label": zod.string().min(1),
+  "key": zod.string().min(getCatalogueStepTypesResponseOutcomesItemKeyMin),
+  "label": zod.string().min(getCatalogueStepTypesResponseOutcomesItemLabelMin),
   "isDefault": zod.boolean(),
   "description": zod.string().nullish()
 })),
   "hasDynamicOutcomes": zod.boolean(),
-  "type": zod.string().min(1)
+  "type": zod.string().min(getCatalogueStepTypesResponseTypeMin)
 })
 export const getCatalogueStepTypesResponse = zod.array(getCatalogueStepTypesResponseItem)
 
@@ -1002,13 +1042,15 @@ export const postCatalogueStepTypesByAliasOutcomesBody = zod.object({
 })
 })
 
+export const postCatalogueStepTypesByAliasOutcomesResponseKeyMin = 1;
 
+export const postCatalogueStepTypesByAliasOutcomesResponseLabelMin = 1;
 
 
 
 export const postCatalogueStepTypesByAliasOutcomesResponseItem = zod.object({
-  "key": zod.string().min(1),
-  "label": zod.string().min(1),
+  "key": zod.string().min(postCatalogueStepTypesByAliasOutcomesResponseKeyMin),
+  "label": zod.string().min(postCatalogueStepTypesByAliasOutcomesResponseLabelMin),
   "isDefault": zod.boolean(),
   "description": zod.string().nullish()
 })
@@ -1034,25 +1076,31 @@ export const getCatalogueTriggersQueryParams = zod.object({
   "workspaceId": zod.guid().optional()
 })
 
+export const getCatalogueTriggersResponseAliasMin = 1;
 
+export const getCatalogueTriggersResponseNameMin = 1;
 
+export const getCatalogueTriggersResponseSettingsSchemaTwoFieldsItemKeyMin = 1;
 
+export const getCatalogueTriggersResponseOutcomesItemKeyMin = 1;
 
+export const getCatalogueTriggersResponseOutcomesItemLabelMin = 1;
 
+export const getCatalogueTriggersResponseTypeMin = 1;
 
 
 
 export const getCatalogueTriggersResponseItem = zod.object({
   "supportsManualRun": zod.boolean(),
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getCatalogueTriggersResponseAliasMin),
+  "name": zod.string().min(getCatalogueTriggersResponseNameMin),
   "description": zod.string().nullish(),
   "group": zod.string().nullish(),
   "icon": zod.string().nullish(),
   "connectionTypeAlias": zod.string().nullish(),
   "settingsSchema": zod.union([zod.null(),zod.object({
   "fields": zod.array(zod.object({
-  "key": zod.string().min(1),
+  "key": zod.string().min(getCatalogueTriggersResponseSettingsSchemaTwoFieldsItemKeyMin),
   "label": zod.string(),
   "description": zod.string().nullish(),
   "valueKind": zod.enum(['String', 'Scalar', 'Collection']),
@@ -1075,29 +1123,32 @@ export const getCatalogueTriggersResponseItem = zod.object({
 }).nullish(),
   "hasDynamicOutputSchema": zod.boolean(),
   "outcomes": zod.array(zod.object({
-  "key": zod.string().min(1),
-  "label": zod.string().min(1),
+  "key": zod.string().min(getCatalogueTriggersResponseOutcomesItemKeyMin),
+  "label": zod.string().min(getCatalogueTriggersResponseOutcomesItemLabelMin),
   "isDefault": zod.boolean(),
   "description": zod.string().nullish()
 })),
   "hasDynamicOutcomes": zod.boolean(),
-  "type": zod.string().min(1)
+  "type": zod.string().min(getCatalogueTriggersResponseTypeMin)
 })
 export const getCatalogueTriggersResponse = zod.array(getCatalogueTriggersResponseItem)
 
 
+export const getCatalogueWebhookAuthenticatorsResponseAliasMin = 1;
 
+export const getCatalogueWebhookAuthenticatorsResponseNameMin = 1;
 
+export const getCatalogueWebhookAuthenticatorsResponseSettingsSchemaTwoFieldsItemKeyMin = 1;
 
 
 
 export const getCatalogueWebhookAuthenticatorsResponseItem = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getCatalogueWebhookAuthenticatorsResponseAliasMin),
+  "name": zod.string().min(getCatalogueWebhookAuthenticatorsResponseNameMin),
   "description": zod.string().nullish(),
   "settingsSchema": zod.union([zod.null(),zod.object({
   "fields": zod.array(zod.object({
-  "key": zod.string().min(1),
+  "key": zod.string().min(getCatalogueWebhookAuthenticatorsResponseSettingsSchemaTwoFieldsItemKeyMin),
   "label": zod.string(),
   "description": zod.string().nullish(),
   "valueKind": zod.enum(['String', 'Scalar', 'Collection']),
@@ -1128,8 +1179,11 @@ export const getConnectionsQueryParams = zod.object({
   "take": zod.coerce.number().int().default(getConnectionsQueryTakeDefault)
 })
 
+export const getConnectionsResponseItemsItemAliasMin = 1;
 
+export const getConnectionsResponseItemsItemNameMin = 1;
 
+export const getConnectionsResponseItemsItemTypeMin = 1;
 
 
 
@@ -1137,9 +1191,9 @@ export const getConnectionsResponse = zod.object({
   "total": zod.int(),
   "items": zod.array(zod.object({
   "id": zod.guid(),
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
-  "type": zod.string().min(1),
+  "alias": zod.string().min(getConnectionsResponseItemsItemAliasMin),
+  "name": zod.string().min(getConnectionsResponseItemsItemNameMin),
+  "type": zod.string().min(getConnectionsResponseItemsItemTypeMin),
   "version": zod.int(),
   "dateCreated": zod.iso.datetime({"local":true,"offset":true}),
   "dateModified": zod.iso.datetime({"local":true,"offset":true})
@@ -1147,15 +1201,18 @@ export const getConnectionsResponse = zod.object({
 })
 
 
+export const postConnectionsBodyAliasMin = 1;
 
+export const postConnectionsBodyNameMin = 1;
 
+export const postConnectionsBodyTypeMin = 1;
 
 
 
 export const postConnectionsBody = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
-  "type": zod.string().min(1),
+  "alias": zod.string().min(postConnectionsBodyAliasMin),
+  "name": zod.string().min(postConnectionsBodyNameMin),
+  "type": zod.string().min(postConnectionsBodyTypeMin),
   "settings": zod.looseObject({
 
 })
@@ -1168,16 +1225,19 @@ export const getConnectionsByIdParams = zod.object({
   "id": zod.guid()
 })
 
+export const getConnectionsByIdResponseAliasMin = 1;
 
+export const getConnectionsByIdResponseNameMin = 1;
 
+export const getConnectionsByIdResponseTypeMin = 1;
 
 
 
 export const getConnectionsByIdResponse = zod.object({
   "id": zod.guid(),
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
-  "type": zod.string().min(1),
+  "alias": zod.string().min(getConnectionsByIdResponseAliasMin),
+  "name": zod.string().min(getConnectionsByIdResponseNameMin),
+  "type": zod.string().min(getConnectionsByIdResponseTypeMin),
   "settings": zod.looseObject({
 
 }),
@@ -1198,21 +1258,25 @@ export const putConnectionsByIdParams = zod.object({
   "id": zod.guid()
 })
 
+export const putConnectionsByIdBodyAliasMin = 1;
 
+export const putConnectionsByIdBodyNameMin = 1;
 
+export const putConnectionsByIdBodyTypeMin = 1;
 
+export const putConnectionsByIdBodyVersionMin = 1;
 export const putConnectionsByIdBodyVersionMax = 2147483647;
 
 
 
 export const putConnectionsByIdBody = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
-  "type": zod.string().min(1),
+  "alias": zod.string().min(putConnectionsByIdBodyAliasMin),
+  "name": zod.string().min(putConnectionsByIdBodyNameMin),
+  "type": zod.string().min(putConnectionsByIdBodyTypeMin),
   "settings": zod.looseObject({
 
 }),
-  "version": zod.int().min(1).max(putConnectionsByIdBodyVersionMax)
+  "version": zod.int().min(putConnectionsByIdBodyVersionMin).max(putConnectionsByIdBodyVersionMax)
 })
 
 export const putConnectionsByIdResponse = zod.unknown()
@@ -1269,7 +1333,9 @@ export const getRunsQueryParams = zod.object({
   "take": zod.coerce.number().int().default(getRunsQueryTakeDefault)
 })
 
+export const getRunsResponseItemsItemAutomationNameMin = 1;
 
+export const getRunsResponseItemsItemInitiatedByMin = 1;
 
 
 
@@ -1278,12 +1344,12 @@ export const getRunsResponse = zod.object({
   "items": zod.array(zod.object({
   "id": zod.guid(),
   "automationId": zod.guid(),
-  "automationName": zod.string().min(1),
+  "automationName": zod.string().min(getRunsResponseItemsItemAutomationNameMin),
   "automationVersion": zod.int(),
   "status": zod.enum(['Pending', 'Running', 'Completed', 'Failed', 'Suspended', 'Cancelled', 'Rejected']),
   "startedUtc": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "completedUtc": zod.iso.datetime({"local":true,"offset":true}).nullish(),
-  "initiatedBy": zod.string().min(1),
+  "initiatedBy": zod.string().min(getRunsResponseItemsItemInitiatedByMin),
   "correlationId": zod.string().nullish(),
   "error": zod.string().nullish()
 }))
@@ -1294,8 +1360,11 @@ export const getRunsByIdParams = zod.object({
   "id": zod.guid()
 })
 
+export const getRunsByIdResponseInitiatedByMin = 1;
 
+export const getRunsByIdResponseStepRunsItemActionAliasMin = 1;
 
+export const getRunsByIdResponseStepRunsItemLogEntriesItemMessageMin = 1;
 
 
 
@@ -1306,14 +1375,14 @@ export const getRunsByIdResponse = zod.object({
   "status": zod.enum(['Pending', 'Running', 'Completed', 'Failed', 'Suspended', 'Cancelled', 'Rejected']),
   "startedUtc": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "completedUtc": zod.iso.datetime({"local":true,"offset":true}).nullish(),
-  "initiatedBy": zod.string().min(1),
+  "initiatedBy": zod.string().min(getRunsByIdResponseInitiatedByMin),
   "correlationId": zod.string().nullish(),
   "error": zod.string().nullish(),
   "triggerAlias": zod.string().nullish(),
   "stepRuns": zod.array(zod.object({
   "id": zod.guid(),
   "stepId": zod.guid(),
-  "actionAlias": zod.string().min(1),
+  "actionAlias": zod.string().min(getRunsByIdResponseStepRunsItemActionAliasMin),
   "status": zod.enum(['Pending', 'Running', 'Completed', 'Failed', 'Skipped', 'WaitingForInput', 'Sleeping', 'Rejected', 'Cancelled']),
   "startedUtc": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "completedUtc": zod.iso.datetime({"local":true,"offset":true}).nullish(),
@@ -1326,7 +1395,7 @@ export const getRunsByIdResponse = zod.object({
   "logEntries": zod.array(zod.object({
   "timestampUtc": zod.iso.datetime({"local":true,"offset":true}),
   "level": zod.enum(['Debug', 'Info', 'Warning', 'Error']),
-  "message": zod.string().min(1)
+  "message": zod.string().min(getRunsByIdResponseStepRunsItemLogEntriesItemMessageMin)
 }))
 }))
 })
@@ -1445,6 +1514,7 @@ export const getVersionHistoryByEntityTypeByEntityIdByFromEntityVersionCompareBy
   "toEntityVersion": zod.int()
 })
 
+export const getVersionHistoryByEntityTypeByEntityIdByFromEntityVersionCompareByToEntityVersionResponseChangesItemPathMin = 1;
 
 
 
@@ -1452,7 +1522,7 @@ export const getVersionHistoryByEntityTypeByEntityIdByFromEntityVersionCompareBy
   "fromVersion": zod.int(),
   "toVersion": zod.int(),
   "changes": zod.array(zod.object({
-  "path": zod.string().min(1),
+  "path": zod.string().min(getVersionHistoryByEntityTypeByEntityIdByFromEntityVersionCompareByToEntityVersionResponseChangesItemPathMin),
   "oldValue": zod.string().nullish(),
   "newValue": zod.string().nullish()
 }))
@@ -1472,7 +1542,9 @@ export const getWorkspacesQueryParams = zod.object({
   "take": zod.coerce.number().int().default(getWorkspacesQueryTakeDefault)
 })
 
+export const getWorkspacesResponseItemsItemAliasMin = 1;
 
+export const getWorkspacesResponseItemsItemNameMin = 1;
 
 
 
@@ -1480,8 +1552,8 @@ export const getWorkspacesResponse = zod.object({
   "total": zod.int(),
   "items": zod.array(zod.object({
   "id": zod.guid(),
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getWorkspacesResponseItemsItemAliasMin),
+  "name": zod.string().min(getWorkspacesResponseItemsItemNameMin),
   "serviceAccountKey": zod.guid(),
   "version": zod.int(),
   "dateCreated": zod.iso.datetime({"local":true,"offset":true}),
@@ -1490,13 +1562,15 @@ export const getWorkspacesResponse = zod.object({
 })
 
 
+export const postWorkspacesBodyAliasMin = 1;
 
+export const postWorkspacesBodyNameMin = 1;
 
 
 
 export const postWorkspacesBody = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(postWorkspacesBodyAliasMin),
+  "name": zod.string().min(postWorkspacesBodyNameMin),
   "serviceAccountKey": zod.guid(),
   "userGroups": zod.array(zod.guid()),
   "allowedConnections": zod.array(zod.guid())
@@ -1509,14 +1583,16 @@ export const getWorkspacesByIdParams = zod.object({
   "id": zod.guid()
 })
 
+export const getWorkspacesByIdResponseAliasMin = 1;
 
+export const getWorkspacesByIdResponseNameMin = 1;
 
 
 
 export const getWorkspacesByIdResponse = zod.object({
   "id": zod.guid(),
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(getWorkspacesByIdResponseAliasMin),
+  "name": zod.string().min(getWorkspacesByIdResponseNameMin),
   "serviceAccountKey": zod.guid(),
   "userGroups": zod.array(zod.guid()),
   "allowedConnections": zod.array(zod.guid()),
@@ -1537,19 +1613,22 @@ export const putWorkspacesByIdParams = zod.object({
   "id": zod.guid()
 })
 
+export const putWorkspacesByIdBodyAliasMin = 1;
 
+export const putWorkspacesByIdBodyNameMin = 1;
 
+export const putWorkspacesByIdBodyVersionMin = 1;
 export const putWorkspacesByIdBodyVersionMax = 2147483647;
 
 
 
 export const putWorkspacesByIdBody = zod.object({
-  "alias": zod.string().min(1),
-  "name": zod.string().min(1),
+  "alias": zod.string().min(putWorkspacesByIdBodyAliasMin),
+  "name": zod.string().min(putWorkspacesByIdBodyNameMin),
   "serviceAccountKey": zod.guid(),
   "userGroups": zod.array(zod.guid()),
   "allowedConnections": zod.array(zod.guid()),
-  "version": zod.int().min(1).max(putWorkspacesByIdBodyVersionMax)
+  "version": zod.int().min(putWorkspacesByIdBodyVersionMin).max(putWorkspacesByIdBodyVersionMax)
 })
 
 export const putWorkspacesByIdResponse = zod.unknown()
@@ -1563,12 +1642,13 @@ export const getWorkspacesByIdGroupsQueryParams = zod.object({
   "parentGroupId": zod.guid().optional()
 })
 
+export const getWorkspacesByIdGroupsResponseNameMin = 1;
 
 
 
 export const getWorkspacesByIdGroupsResponseItem = zod.object({
   "id": zod.guid(),
-  "name": zod.string().min(1),
+  "name": zod.string().min(getWorkspacesByIdGroupsResponseNameMin),
   "parentId": zod.guid().nullish(),
   "workspaceId": zod.guid(),
   "dateCreated": zod.iso.datetime({"local":true,"offset":true})
@@ -1580,11 +1660,12 @@ export const postWorkspacesByIdGroupsParams = zod.object({
   "id": zod.guid()
 })
 
+export const postWorkspacesByIdGroupsBodyNameMin = 1;
 
 
 
 export const postWorkspacesByIdGroupsBody = zod.object({
-  "name": zod.string().min(1),
+  "name": zod.string().min(postWorkspacesByIdGroupsBodyNameMin),
   "parentId": zod.guid().nullish()
 })
 
@@ -1596,12 +1677,13 @@ export const getWorkspacesByIdGroupsByGroupIdParams = zod.object({
   "groupId": zod.guid()
 })
 
+export const getWorkspacesByIdGroupsByGroupIdResponseNameMin = 1;
 
 
 
 export const getWorkspacesByIdGroupsByGroupIdResponse = zod.object({
   "id": zod.guid(),
-  "name": zod.string().min(1),
+  "name": zod.string().min(getWorkspacesByIdGroupsByGroupIdResponseNameMin),
   "parentId": zod.guid().nullish(),
   "workspaceId": zod.guid(),
   "dateCreated": zod.iso.datetime({"local":true,"offset":true})
@@ -1621,11 +1703,12 @@ export const putWorkspacesByIdGroupsByGroupIdParams = zod.object({
   "groupId": zod.guid()
 })
 
+export const putWorkspacesByIdGroupsByGroupIdBodyNameMin = 1;
 
 
 
 export const putWorkspacesByIdGroupsByGroupIdBody = zod.object({
-  "name": zod.string().min(1),
+  "name": zod.string().min(putWorkspacesByIdGroupsByGroupIdBodyNameMin),
   "parentId": zod.guid().nullish()
 })
 
