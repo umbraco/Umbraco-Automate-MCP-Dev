@@ -599,7 +599,7 @@ exports[`list-catalogue-step-types should filter step types by a single category
               "readOnly": true,
             },
             "limitReached": {
-              "description": "Whether the match count reached the configured limit — true means more matches may exist in the index.",
+              "description": "Whether the match count reached the configured limit, or the search stopped at its ceiling of 2000 examined results — true means more matches may exist.",
               "type": "boolean",
             },
             "matches": {
@@ -646,9 +646,9 @@ exports[`list-catalogue-step-types should filter step types by a single category
             },
             {
               "defaultValue": "Exact",
-              "description": "Exact (default) requires the whole name to match. StartsWith and Contains are token-based — Contains does not match substrings within a word.",
+              "description": "Exact (default) requires the whole name to match. StartsWith matches names where every word of the text starts a word of the name. Contains needs the text as one run inside the name, but matches whole words and word starts, not text in the middle of a word.",
               "editorConfig": "[{ "alias": "items", "value": ["Exact", "StartsWith", "Contains"] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": null,
               "isRequired": true,
               "isSensitive": false,
@@ -661,7 +661,7 @@ exports[`list-catalogue-step-types should filter step types by a single category
             },
             {
               "defaultValue": null,
-              "description": "Culture code (e.g. en-US) for matching variant content names. Leave empty for invariant.",
+              "description": "Culture code (e.g. en-US) for matching variant content names. Leave empty to search the default language. Invariant content is always included.",
               "editorConfig": null,
               "editorUiAlias": "Umb.PropertyEditorUi.TextBox",
               "group": null,
@@ -805,7 +805,7 @@ exports[`list-catalogue-step-types should filter step types by a single category
               "readOnly": true,
             },
             "limitReached": {
-              "description": "Whether the match count reached the configured limit — true means more matches may exist in the index.",
+              "description": "Whether the match count reached the configured limit, or the search stopped at its ceiling of 2000 examined results — true means more matches may exist.",
               "type": "boolean",
             },
             "matches": {
@@ -852,9 +852,9 @@ exports[`list-catalogue-step-types should filter step types by a single category
             },
             {
               "defaultValue": "Exact",
-              "description": "Exact (default) requires the whole name to match. StartsWith and Contains are token-based — Contains does not match substrings within a word.",
+              "description": "Exact (default) requires the whole name to match. StartsWith matches names where every word of the text starts a word of the name. Contains needs the text as one run inside the name, but matches whole words and word starts, not text in the middle of a word.",
               "editorConfig": "[{ "alias": "items", "value": ["Exact", "StartsWith", "Contains"] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": null,
               "isRequired": true,
               "isSensitive": false,
@@ -1751,7 +1751,7 @@ exports[`list-catalogue-step-types should filter step types by a single category
               "defaultValue": "Raw",
               "description": "Raw sends the body text as-is (JSON, XML, ...). Form fields builds an application/x-www-form-urlencoded body and sets the Content-Type for you.",
               "editorConfig": "[{ "alias": "items", "value": ["Raw", "Form"] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": null,
               "isRequired": false,
               "isSensitive": false,
@@ -1888,7 +1888,7 @@ exports[`list-catalogue-step-types should filter step types by a single category
               "defaultValue": "Information",
               "description": "The severity level used when writing the message to the log.",
               "editorConfig": "[{ "alias": "items", "value": ["Debug", "Information", "Warning", "Error"] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": null,
               "isRequired": true,
               "isSensitive": false,
@@ -3849,7 +3849,7 @@ exports[`list-catalogue-step-types should list all step type definitions across 
               "readOnly": true,
             },
             "limitReached": {
-              "description": "Whether the match count reached the configured limit — true means more matches may exist in the index.",
+              "description": "Whether the match count reached the configured limit, or the search stopped at its ceiling of 2000 examined results — true means more matches may exist.",
               "type": "boolean",
             },
             "matches": {
@@ -3896,9 +3896,9 @@ exports[`list-catalogue-step-types should list all step type definitions across 
             },
             {
               "defaultValue": "Exact",
-              "description": "Exact (default) requires the whole name to match. StartsWith and Contains are token-based — Contains does not match substrings within a word.",
+              "description": "Exact (default) requires the whole name to match. StartsWith matches names where every word of the text starts a word of the name. Contains needs the text as one run inside the name, but matches whole words and word starts, not text in the middle of a word.",
               "editorConfig": "[{ "alias": "items", "value": ["Exact", "StartsWith", "Contains"] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": null,
               "isRequired": true,
               "isSensitive": false,
@@ -3911,7 +3911,7 @@ exports[`list-catalogue-step-types should list all step type definitions across 
             },
             {
               "defaultValue": null,
-              "description": "Culture code (e.g. en-US) for matching variant content names. Leave empty for invariant.",
+              "description": "Culture code (e.g. en-US) for matching variant content names. Leave empty to search the default language. Invariant content is always included.",
               "editorConfig": null,
               "editorUiAlias": "Umb.PropertyEditorUi.TextBox",
               "group": null,
@@ -4055,7 +4055,7 @@ exports[`list-catalogue-step-types should list all step type definitions across 
               "readOnly": true,
             },
             "limitReached": {
-              "description": "Whether the match count reached the configured limit — true means more matches may exist in the index.",
+              "description": "Whether the match count reached the configured limit, or the search stopped at its ceiling of 2000 examined results — true means more matches may exist.",
               "type": "boolean",
             },
             "matches": {
@@ -4102,9 +4102,9 @@ exports[`list-catalogue-step-types should list all step type definitions across 
             },
             {
               "defaultValue": "Exact",
-              "description": "Exact (default) requires the whole name to match. StartsWith and Contains are token-based — Contains does not match substrings within a word.",
+              "description": "Exact (default) requires the whole name to match. StartsWith matches names where every word of the text starts a word of the name. Contains needs the text as one run inside the name, but matches whole words and word starts, not text in the middle of a word.",
               "editorConfig": "[{ "alias": "items", "value": ["Exact", "StartsWith", "Contains"] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": null,
               "isRequired": true,
               "isSensitive": false,
@@ -5001,7 +5001,7 @@ exports[`list-catalogue-step-types should list all step type definitions across 
               "defaultValue": "Raw",
               "description": "Raw sends the body text as-is (JSON, XML, ...). Form fields builds an application/x-www-form-urlencoded body and sets the Content-Type for you.",
               "editorConfig": "[{ "alias": "items", "value": ["Raw", "Form"] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": null,
               "isRequired": false,
               "isSensitive": false,
@@ -5138,7 +5138,7 @@ exports[`list-catalogue-step-types should list all step type definitions across 
               "defaultValue": "Information",
               "description": "The severity level used when writing the message to the log.",
               "editorConfig": "[{ "alias": "items", "value": ["Debug", "Information", "Warning", "Error"] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": null,
               "isRequired": true,
               "isSensitive": false,
@@ -6967,7 +6967,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -7076,7 +7076,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -7181,7 +7181,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -7273,7 +7273,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -7369,7 +7369,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -7461,7 +7461,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -7572,7 +7572,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -7666,7 +7666,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -7764,7 +7764,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -7858,7 +7858,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -7967,7 +7967,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -8066,7 +8066,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -8168,7 +8168,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -8250,7 +8250,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -8336,7 +8336,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -8425,7 +8425,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -8548,7 +8548,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -8675,7 +8675,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -8750,7 +8750,7 @@ export default function (data) {
               "defaultValue": "Flexible",
               "description": "#uaFields_scheduledTriggerSettingsTimingDescription",
               "editorConfig": "[{ "alias": "items", "value": ["Flexible", "Precise"] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": null,
               "isRequired": true,
               "isSensitive": false,
@@ -8843,7 +8843,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -8932,7 +8932,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -9021,7 +9021,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -9110,7 +9110,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -9199,7 +9199,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,
@@ -9296,7 +9296,7 @@ export default function (data) {
     { "name": "Skip if this would loop", "value": "SkipOnCycle" },
     { "name": "Skip entirely", "value": "SkipAlways" }
 ] }]",
-              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown",
+              "editorUiAlias": "Umb.PropertyEditorUi.Dropdown.Single",
               "group": "#uaFieldGroups_advancedLabel",
               "isRequired": true,
               "isSensitive": false,

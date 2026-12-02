@@ -11,15 +11,17 @@ This repo builds `@umbraco-automate/mcp`, an MCP server for Umbraco Automate bui
 
 | Umbraco | Branches | Package version |
 |---------|----------|-----------------|
-| **18** | **`main` (releases), `dev` (integration)** | **18.x** |
+| **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.0.0-beta.x** (npm `beta` dist-tag) |
+| 18 | `main` (releases), `dev` (integration) | 18.x |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x |
 
-Umbraco 17 work goes on `v17/dev` and never merges into `main`/`dev`.
+You're on the Umbraco 19 line. Feature branches come off `v19/dev` and never merge into
+`main`/`dev` or `v17/*`.
 
 ## Prerequisites
 
 - Node.js 22.23.4+, 24.22.1+ or 26.12.1+ (CVE-2026-111497)
-- .NET SDK 10.0 and SQL Server reachable at `localhost:1433` — **only if you're running the
+- .NET SDK 11.0 (Umbraco 19 targets `net11.0`) and SQL Server reachable at `localhost:1433` — **only if you're running the
   bundled `demo-site/`** (see below). Pointing this server at an existing Umbraco Automate
   instance instead needs neither.
 
@@ -56,7 +58,16 @@ it by that name.
 
 ### 3. Start the demo Umbraco + Automate instance
 
-`demo-site/` is an Umbraco 18 site with Umbraco Automate installed, checked into this repo.
+`demo-site/` is an Umbraco 19 site (Umbraco 19.0.0-rc2, Umbraco Automate 19.0.0-rc1, Clean
+19.0.0-rc04, on `net11.0`) on this `v19/*` line, checked into this repo; `main`/`dev` carry the
+Umbraco 18 version of it.
+
+Give each major its **own database**. Umbraco only migrates forward: pointing a v19 site at a
+database a v18 site uses upgrades it, and Umbraco 18 can't use it again. Put the database name in
+`demo-site/appsettings.local.json`, e.g. `Database=UmbracoDbV19`, and don't commit that change. To
+run a v19 and a v18 site side by side, start one of them on other ports, e.g.
+`ASPNETCORE_URLS="http://localhost:52269;https://localhost:44321" dotnet run --no-launch-profile`
+from `demo-site/`, and point `UMBRACO_BASE_URL` at it.
 
 ```bash
 npm run start:umbraco
