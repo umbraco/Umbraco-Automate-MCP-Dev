@@ -9,11 +9,13 @@ and published to npm. User-facing docs are in `README.md`; repo setup is in `CON
 
 ## Umbraco 17 line (`v17/main`, `v17/dev`)
 
-This branch line targets **Umbraco 17 + Umbraco Automate 17.x**; `main`/`dev` target Umbraco 18.
+This branch line targets **Umbraco 17 + Umbraco Automate 17.x** (long-term support); `main`/`dev`
+target Umbraco 19 and `v18/*` Umbraco 18 (short-term support).
 Mirrors the Umbraco CMS MCP's `v17/*` branches:
 
 - `v17/main` is the release branch (release-tag.yml tags it, never as "latest"); `v17/dev` is the
-  integration branch. Feature branches come off `v17/dev` and never merge into `main`/`dev`.
+  integration branch. Feature branches come off `v17/dev` and never merge into `main`/`dev` or
+  `v18/*`. Dist-tags are `lts-17*`; `latest` belongs to `main` (Umbraco 19), `sts-18*` to `v18/main`.
 - Package version is `17.x`; the chained CMS MCP is `@umbraco-cms/mcp-dev@17`.
 - The SDK packages (`@umbraco-cms/mcp-server-sdk`, `@umbraco-cms/mcp-hosted`) are **not** versioned
   per Umbraco major - stay on the same `1.0.0-beta.x` line as `main`. The major this server targets
