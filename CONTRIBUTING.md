@@ -11,11 +11,12 @@ This repo builds `@umbraco-automate/mcp`, an MCP server for Umbraco Automate bui
 
 | Umbraco | Branches | Package version |
 |---------|----------|-----------------|
-| 18 | `main` (releases), `dev` (integration) | 18.x |
-| **17** | **`v17/main` (releases), `v17/dev` (integration)** | **17.x** |
+| 19 | `main` (releases), `dev` (integration) | 19.x (npm `latest`) |
+| 18 | `v18/main` (releases), `v18/dev` (integration) | 18.x (npm `sts-18`) |
+| **17** | **`v17/main` (releases), `v17/dev` (integration)** | **17.x (npm `lts-17`)** |
 
-You're on the Umbraco 17 line. Feature branches come off `v17/dev` and never merge into
-`main`/`dev`.
+You're on the Umbraco 17 (long-term support) line. Feature branches come off `v17/dev` and never
+merge into `main`/`dev` or `v18/*`.
 
 ## Prerequisites
 
@@ -58,7 +59,7 @@ it by that name.
 ### 3. Start the demo Umbraco + Automate instance
 
 `demo-site/` is an Umbraco 17 site (Umbraco 17.7, Umbraco Automate 17.4, Clean 7) on this `v17/*`
-line, checked into this repo; `main`/`dev` carry the Umbraco 18 version of it.
+line, checked into this repo; `v18/*` and `main`/`dev` carry the Umbraco 18 and 19 versions of it.
 
 Give each major its **own database**. Umbraco only migrates forward: a database an Umbraco 18 site
 has used can't go back to Umbraco 17, and pointing a v18 site at the v17 database upgrades it.
