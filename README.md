@@ -9,7 +9,7 @@ Built on [`@umbraco-cms/mcp-server-sdk`](https://www.npmjs.com/package/@umbraco-
 
 > **Renamed:** this package was previously published as `@umbraco-automate/mcp-dev`. If your MCP
 > client config still names it, change it to `@umbraco-automate/mcp` (Umbraco 19),
-> `@umbraco-automate/mcp@lts-18` (Umbraco 18) or `@umbraco-automate/mcp@lts-17` (Umbraco 17). The command
+> `@umbraco-automate/mcp@sts-18` (Umbraco 18) or `@umbraco-automate/mcp@lts-17` (Umbraco 17). The command
 > (`automate-mcp-server`) is unchanged.
 
 ## Requirements
@@ -27,14 +27,15 @@ what you're doing.
 | Umbraco | Umbraco Automate | Package |
 |---------|------------------|---------|
 | **19** | **19.x** | **`@umbraco-automate/mcp`** |
-| 18 | 18.x | `@umbraco-automate/mcp@lts-18` |
+| 18 | 18.x | `@umbraco-automate/mcp@sts-18` |
 | 17 | 17.x | `@umbraco-automate/mcp@lts-17` |
 
 Install the version that matches your site's Umbraco major — the API client and the version check
 differ between them.
 
-The Umbraco 19 line is published under the `latest` dist-tag. The Umbraco 18 and 17 lines are
-published under the `lts-18` and `lts-17` dist-tags, so they never take over `latest`.
+The Umbraco 19 line is published under the `latest` dist-tag. Older lines follow Umbraco's
+support model: Umbraco 18 (short-term support) is published under `sts-18` and Umbraco 17
+(long-term support) under `lts-17`, so they never take over `latest`.
 
 Every Automate 19.x release works, prereleases included: Automate 19 shipped with every feature
 below. On the 17 and 18 lines some arrived partway through (18.N ships the same features as 17.N);
@@ -215,7 +216,7 @@ as it does over stdio.
 |---------|--------------|
 | `401` on every tool | Wrong `UMBRACO_CLIENT_ID` / `UMBRACO_CLIENT_SECRET`, or the API user lacks permissions |
 | Self-signed certificate errors | Local HTTPS instance — set `NODE_TLS_REJECT_UNAUTHORIZED=0` |
-| Version mismatch warning, first tool call blocked | Instance isn't Umbraco 19 — use `@umbraco-automate/mcp` 18.x for Umbraco 18 or `@umbraco-automate/mcp@lts-17` for Umbraco 17, or set `UMBRACO_EXPECTED_MAJOR` |
+| Version mismatch warning, first tool call blocked | Instance isn't Umbraco 19 — use `@umbraco-automate/mcp@sts-18` for Umbraco 18 or `@umbraco-automate/mcp@lts-17` for Umbraco 17, or set `UMBRACO_EXPECTED_MAJOR` |
 | `404` on Automate tools | Umbraco Automate isn't installed on the instance |
 | A tool you expected isn't listed | Check `UMBRACO_TOOL_MODES` and the include/exclude variables with `--debug-config` |
 | A value in `.env` seems to be ignored | The same variable is also set in your MCP client's `env` block or your shell, and that wins over `./.env`. Remove one of them, or pass the file with `--env <path>` |

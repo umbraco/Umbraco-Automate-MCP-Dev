@@ -17,7 +17,8 @@ This branch line targets **Umbraco 19 + Umbraco Automate 19.x**; `main`/`dev` ta
   never merge into `main`/`dev` or `v17/*`.
 - From 19.0.0 this line is stable and publishes under `latest`. The pipeline picks the npm
   dist-tag from the version suffix (`alpha`/`beta`/`rc`, otherwise `latest`). `main` (Umbraco 18)
-  publishes under `lts-18*` dist-tags with `--latest=false`, as `v17/main` does with `lts-17*`.
+  publishes under `sts-18*` dist-tags (Umbraco 18 is short-term support) with `--latest=false`,
+  as `v17/main` does with `lts-17*`.
 - The chained CMS MCP is `@umbraco-cms/mcp-dev@19` (devDependency `^19`). Check a new spec with
   `npm view "@umbraco-cms/mcp-dev@<spec>" version` before committing it.
 - The SDK packages (`@umbraco-cms/mcp-server-sdk`, `@umbraco-cms/mcp-hosted`) are **not** versioned
