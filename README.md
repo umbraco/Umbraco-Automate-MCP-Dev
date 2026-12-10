@@ -193,7 +193,7 @@ To copy an existing automation, use **`export-automation`** and then **`import-a
 ## Umbraco CMS tools
 
 By default this server also chains to [`@umbraco-cms/mcp-dev`](https://www.npmjs.com/package/@umbraco-cms/mcp-dev)
-(`@^19.0.0-rc.2` on this line),
+(`@19` on this line),
 exposing CMS tools (documents, media, members) alongside the Automate ones, prefixed `cms--`
 (e.g. `cms--get-document-by-id`). It reuses the same credentials. The chained server is
 configured in `src/config/mcp-servers.ts`.
