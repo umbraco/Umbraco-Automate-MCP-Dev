@@ -7,6 +7,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 `@umbraco-automate/mcp` - an MCP server for Umbraco Automate, built on `@umbraco-cms/mcp-server-sdk`
 and published to npm. User-facing docs are in `README.md`; repo setup is in `CONTRIBUTING.md`.
 
+## Umbraco 18 line (`v18/main`, `v18/dev`)
+
+This branch line targets **Umbraco 18 + Umbraco Automate 18.x**, a short-term support (STS)
+release; `main`/`dev` target Umbraco 19 and `v17/*` Umbraco 17 (LTS).
+
+- `v18/main` is the release branch (release-tag.yml tags it, never as "latest"; the Azure
+  pipeline's SBOM, MyGet and npm stages run on it); `v18/dev` is the integration branch. Feature
+  branches come off `v18/dev` and never merge into `main`/`dev` or `v17/*`.
+- The pipeline publishes under `sts-18` dist-tags (`sts-18-alpha`/`-beta`/`-rc` for prereleases),
+  so this line never claims `latest`, which belongs to `main` (Umbraco 19).
+- Package version is `18.x`; the chained CMS MCP is `@umbraco-cms/mcp-dev@18`.
+
 ## Commands
 
 ```bash
