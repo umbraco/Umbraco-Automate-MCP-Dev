@@ -7,6 +7,48 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 `@umbraco-automate/mcp` - an MCP server for Umbraco Automate, built on `@umbraco-cms/mcp-server-sdk`
 and published to npm. User-facing docs are in `README.md`; repo setup is in `CONTRIBUTING.md`.
 
+## Release lines
+
+`main`/`dev` target **Umbraco 19 + Umbraco Automate 19.x**. Older majors live on their own branch
+lines: `v18/*` (Umbraco 18, short-term support) and `v17/*` (Umbraco 17, long-term support).
+
+- `main` is the release branch (release-tag.yml tags it; the Azure pipeline's SBOM, MyGet and npm
+  stages run on it); `dev` is the integration branch. Feature branches come off `dev`. Umbraco 18
+  and 17 work goes on `v18/dev` / `v17/dev` and never merges into `main`/`dev`.
+- `main` publishes under `latest`. The pipeline picks the npm dist-tag from the version suffix
+  (`alpha`/`beta`/`rc`, otherwise `latest`). `v18/main` publishes under `sts-18*` and `v17/main`
+  under `lts-17*`, both with `--latest=false` on their GitHub Releases.
+- The chained CMS MCP is `@umbraco-cms/mcp-dev@19` (devDependency `^19`). Check a new spec with
+  `npm view "@umbraco-cms/mcp-dev@<spec>" version` before committing it.
+- The SDK packages (`@umbraco-cms/mcp-server-sdk`, `@umbraco-cms/mcp-hosted`) are **not** versioned
+  per Umbraco major - all lines stay on the same `1.x` version. The major this server targets is
+  `UMBRACO_TARGET_MAJOR` (`"19"` here), stamped by `npm run generate`.
+- Umbraco 19 serves its specs where Umbraco 18 does: `/umbraco/openapi/automate-management.json`
+  (OpenAPI 3.1) and `/umbraco/openapi/oauth2-redirect.html`.
+- The demo site is Umbraco.Cms 19.0.0, Umbraco.Automate 19.0.0, Clean 19.0.0-rc04 on
+  `net11.0`, so it needs the .NET 11 SDK (CI uses `11.0.x`). Give it its own database (e.g.
+  `UmbracoDbV19`) - Umbraco can't migrate down, so never point it at a database a v18 site uses. To
+  run it beside a v18 site, start it on other ports (e.g. 44321/52269).
+
+### Automate feature gates
+
+The tools support **every Automate 17.x, 18.x and 19.x** release. A feature that arrived mid-line has
+a minimum per major, kept in `AUTOMATE_FEATURE_MIN_VERSIONS`
+(`tools/automations/_shared/automate-version.ts`). Automate 19 shipped with all of them:
+
+| Feature | 17.x | 18.x | 19.x | Without it |
+|---------|------|------|------|------------|
+| `approvalOutcomes` - Request Approval `approved`/`rejected` outputs | 17.2.0 | 18.2.0 | 19.0.0 | connect saves a plain connection; `rejected` refused |
+| `containerDone` - While/ForEach/Parallel `done` output | 17.3.0 | 18.3.0 | 19.0.0 | connect refuses `done` |
+| `webhookUrlEndpoint` - `GET /automations/{id}/webhook-url` | 17.4.0 | 18.4.0 | 19.0.0 | URL derived from `UMBRACO_BASE_URL` |
+| `triggerSupportsManualRun` - `TriggerItemResponseModel.supportsManualRun` | 17.4.0 | 18.4.0 | 19.0.0 | field optional in the output schema |
+
+Prerelease suffixes are ignored, so 19.0.0-rc1 counts as 19.0.0. Never gate on a single version
+("18.3 or later") - that refuses the feature on lines that have it. When a regenerated spec gains an
+endpoint or field, find the first version on each line that has it (the Umbraco.Automate NuGet
+packages' DLLs and the client sources in `Umbraco.Automate.Web.StaticAssets`), add it to the table,
+and make older versions fail clearly or fall back.
+
 ## Commands
 
 ```bash
@@ -180,7 +222,7 @@ orval awaits transformers, so it can also make an HTTP call).
 
 **The value does not come from the spec.** Every Umbraco Management API spec hard-codes
 `info.version` to the literal string `"Latest"` — `ConfigureUmbracoManagementApiSwaggerGenOptions`
-in Umbraco CMS, on 15.x through 18.x — as does the shared `ConfigureUmbracoSwaggerGenOptions`
+in Umbraco CMS, on 15.x through 19.x — as does the shared `ConfigureUmbracoSwaggerGenOptions`
 that add-ons (Forms, Commerce, Deploy, …) inherit. There is no version anywhere else in the
 document, and none in the response headers.
 
@@ -229,7 +271,7 @@ The Cloudflare Worker entry point for hosted deployment. Key configuration:
 
 ### CMS chaining
 
-stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@18` subprocess (`config/mcp-servers.ts`); a
+stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@19` subprocess (`config/mcp-servers.ts`); a
 Worker can't spawn one, so `worker.ts` chains `@umbraco-cms/mcp-dev` **in-process** with
 `registerChainedTools` from `@umbraco-cms/mcp-hosted`. Same `cms--` prefix, and admin
 readonly/mode/slice settings apply to them too.
@@ -251,12 +293,12 @@ the demo site plus `@modelcontextprotocol/inspector` pinned at `1.0.1`, as in th
 1.0.x releases drop the Inspector's proxy settings on the OAuth callback and never reconnect.
 
 - `@umbraco-cms/mcp-dev` is a **devDependency**: only the Worker bundle uses it, and wrangler builds
-  that from a checkout. Keep its major on this line's Umbraco major (`^18` here, `^17` on `v17/dev`).
+  that from a checkout. Keep its major on this line's Umbraco major (`^19` here, `^18` on `dev`, `^17` on `v17/dev`).
 - It must share **one copy** of `@umbraco-cms/mcp-server-sdk` and `@umbraco-cms/mcp-hosted` with
   this package. The hosted library puts the signed-in user's token on its SDK client; a second,
   nested SDK copy under `mcp-dev` would send every CMS call without it. After bumping either,
   `npm ls @umbraco-cms/mcp-server-sdk` must show `deduped` under `mcp-dev`. Both release lines stay
-  on the same SDK version (`1.1.x`).
+  on the same SDK version (`1.2.x`).
 - Its collections are imported **on first use**, not at module scope (`umbraco-api/cms-collections-loader.ts`):
   importing them builds every CMS tool's schemas, and Cloudflare caps Worker startup at 1 s of CPU.
   `src/__tests__/startup-imports.test.ts` fails on a static import of `mcp-dev` in `worker.ts`.

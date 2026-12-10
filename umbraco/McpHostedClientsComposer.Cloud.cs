@@ -96,8 +96,8 @@ public class RegisterMcpHostedClientsHandler
             DisplayName: "Umbraco Automate MCP Worker",
             WorkerOrigins:
             [
-                "https://automate.18.mcp.umbraco.ai",
-                "https://automate.18.dev.mcp.umbraco.ai",
+                "https://automate.19.mcp.umbraco.ai",
+                "https://automate.19.dev.mcp.umbraco.ai",
             ]),
     ];
 
