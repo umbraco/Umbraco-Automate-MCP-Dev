@@ -11,8 +11,8 @@ This repo builds `@umbraco-automate/mcp`, an MCP server for Umbraco Automate bui
 
 | Umbraco | Branches | Package version |
 |---------|----------|-----------------|
-| **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.0.0-beta.x** (npm `beta` dist-tag) |
-| 18 | `main` (releases), `dev` (integration) | 18.x |
+| **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.x** (npm `latest` dist-tag) |
+| 18 | `main` (releases), `dev` (integration) | 18.x (npm `sts-18` dist-tag) |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x |
 
 You're on the Umbraco 19 line. Feature branches come off `v19/dev` and never merge into

@@ -15,12 +15,11 @@ This branch line targets **Umbraco 19 + Umbraco Automate 19.x**; `main`/`dev` ta
 - `v19/main` is the release branch (release-tag.yml tags it; the Azure pipeline's SBOM, MyGet and npm
   stages run on it); `v19/dev` is the integration branch. Feature branches come off `v19/dev` and
   never merge into `main`/`dev` or `v17/*`.
-- Umbraco 19 has no stable release yet, so the package version is `19.0.0-beta.x`. The pipeline picks
-  the npm dist-tag from the version suffix, so these publish under `beta` and never move `latest`
-  (the Umbraco 18 line). Before a stable 19.x is published (it would take `latest`), `main` has to
-  move to `lts-18*` dist-tags and `--latest=false`, as `v17/main` did.
-- The chained CMS MCP is `@umbraco-cms/mcp-dev@^19.0.0-beta.3`. A bare `@19` doesn't resolve while
-  only 19.x prereleases exist: a major range excludes prereleases. Check a new spec with
+- From 19.0.0 this line is stable and publishes under `latest`. The pipeline picks the npm
+  dist-tag from the version suffix (`alpha`/`beta`/`rc`, otherwise `latest`). `main` (Umbraco 18)
+  publishes under `sts-18*` dist-tags (Umbraco 18 is short-term support) with `--latest=false`,
+  as `v17/main` does with `lts-17*`.
+- The chained CMS MCP is `@umbraco-cms/mcp-dev@19` (devDependency `^19`). Check a new spec with
   `npm view "@umbraco-cms/mcp-dev@<spec>" version` before committing it.
 - The SDK packages (`@umbraco-cms/mcp-server-sdk`, `@umbraco-cms/mcp-hosted`) are **not** versioned
   per Umbraco major - all lines stay on `1.1.x`. The major this server targets is
@@ -273,7 +272,7 @@ The Cloudflare Worker entry point for hosted deployment. Key configuration:
 
 ### CMS chaining
 
-stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@^19.0.0-beta.3` subprocess (`config/mcp-servers.ts`); a
+stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@19` subprocess (`config/mcp-servers.ts`); a
 Worker can't spawn one, so `worker.ts` chains `@umbraco-cms/mcp-dev` **in-process** with
 `registerChainedTools` from `@umbraco-cms/mcp-hosted`. Same `cms--` prefix, and admin
 readonly/mode/slice settings apply to them too.
@@ -295,7 +294,7 @@ the demo site plus `@modelcontextprotocol/inspector` pinned at `1.0.1`, as in th
 1.0.x releases drop the Inspector's proxy settings on the OAuth callback and never reconnect.
 
 - `@umbraco-cms/mcp-dev` is a **devDependency**: only the Worker bundle uses it, and wrangler builds
-  that from a checkout. Keep its major on this line's Umbraco major (`^19.0.0-beta.3` here, `^18` on `dev`, `^17` on `v17/dev`).
+  that from a checkout. Keep its major on this line's Umbraco major (`^19` here, `^18` on `dev`, `^17` on `v17/dev`).
 - It must share **one copy** of `@umbraco-cms/mcp-server-sdk` and `@umbraco-cms/mcp-hosted` with
   this package. The hosted library puts the signed-in user's token on its SDK client; a second,
   nested SDK copy under `mcp-dev` would send every CMS call without it. After bumping either,
