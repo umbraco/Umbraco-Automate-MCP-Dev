@@ -26,6 +26,13 @@ describe("automateVersionSupports", () => {
     expect(automateVersionSupports("webhookUrlEndpoint", "18.3.0")).toBe(false);
   });
 
+  it("should have every feature from 19.0 on the 19.x line, prereleases included", () => {
+    for (const feature of ["approvalOutcomes", "containerDone", "webhookUrlEndpoint", "triggerSupportsManualRun"] as const) {
+      expect(automateVersionSupports(feature, "19.0.0-rc1")).toBe(true);
+      expect(automateVersionSupports(feature, "19.0.0")).toBe(true);
+    }
+  });
+
   it("should gate Request Approval's outputs at 17.2 / 18.2", () => {
     expect(automateVersionSupports("approvalOutcomes", "17.1.0")).toBe(false);
     expect(automateVersionSupports("approvalOutcomes", "17.2.0")).toBe(true);
@@ -39,7 +46,7 @@ describe("automateVersionSupports", () => {
   });
 
   it("should treat majors outside the table by which side of it they fall", () => {
-    expect(automateVersionSupports("containerDone", "19.0.0")).toBe(true);
+    expect(automateVersionSupports("containerDone", "20.0.0")).toBe(true);
     expect(automateVersionSupports("containerDone", "16.5.0")).toBe(false);
   });
 
@@ -55,17 +62,19 @@ describe("minimumAutomateVersion", () => {
     expect(minimumAutomateVersion("containerDone", "17.0.0")).toBe("17.3");
     expect(minimumAutomateVersion("containerDone", "18.2.0")).toBe("18.3");
     expect(minimumAutomateVersion("webhookUrlEndpoint", "17.1.0")).toBe("17.4");
+    expect(minimumAutomateVersion("containerDone", "19.0.0-rc1")).toBe("19.0");
   });
 
   it("should return undefined for a major outside the table or an unreadable version", () => {
     expect(minimumAutomateVersion("containerDone", "16.5.0")).toBeUndefined();
+    expect(minimumAutomateVersion("containerDone", "20.0.0")).toBeUndefined();
     expect(minimumAutomateVersion("containerDone", undefined)).toBeUndefined();
   });
 });
 
 describe("describeMinimumAutomateVersion", () => {
   it("should name the minimum on every line", () => {
-    expect(describeMinimumAutomateVersion("containerDone")).toBe("17.3+ (Umbraco 17) / 18.3+ (Umbraco 18)");
-    expect(describeMinimumAutomateVersion("webhookUrlEndpoint")).toBe("17.4+ (Umbraco 17) / 18.4+ (Umbraco 18)");
+    expect(describeMinimumAutomateVersion("containerDone")).toBe("17.3+ (Umbraco 17) / 18.3+ (Umbraco 18) / 19.0+ (Umbraco 19)");
+    expect(describeMinimumAutomateVersion("webhookUrlEndpoint")).toBe("17.4+ (Umbraco 17) / 18.4+ (Umbraco 18) / 19.0+ (Umbraco 19)");
   });
 });

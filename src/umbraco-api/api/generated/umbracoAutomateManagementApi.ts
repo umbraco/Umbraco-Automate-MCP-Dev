@@ -926,73 +926,73 @@ export interface WorkspaceResponseModel {
 }
 
 export type GetAutomationsParams = {
-filter?: string;
-groupId?: string;
-workspaceId?: string;
-skip?: number;
-take?: number;
+  filter?: string;
+  groupId?: string;
+  workspaceId?: string;
+  skip?: number;
+  take?: number;
 };
 
 export type GetAutomationsByIdExportParams = {
-include?: string;
+  include?: string;
 };
 
 export type GetAutomationsByIdRunsParams = {
-skip?: number;
-take?: number;
+  skip?: number;
+  take?: number;
 };
 
 export type GetCatalogueActionsParams = {
-workspaceId?: string;
+  workspaceId?: string;
 };
 
 export type GetCatalogueStepTypesParams = {
-type?: string;
+  type?: string;
 };
 
 export type PostCatalogueStepTypesByAliasOutputSchema200 = { [key: string]: unknown };
 
 export type GetCatalogueTriggersParams = {
-workspaceId?: string;
+  workspaceId?: string;
 };
 
 export type GetConnectionsParams = {
-filter?: string;
-skip?: number;
-take?: number;
+  filter?: string;
+  skip?: number;
+  take?: number;
 };
 
 export type GetMetricsParams = {
-workspaceId?: string;
-from?: string;
-to?: string;
+  workspaceId?: string;
+  from?: string;
+  to?: string;
 };
 
 export type GetMetricsByAutomationParams = {
-workspaceId?: string;
-from?: string;
-to?: string;
-take?: number;
+  workspaceId?: string;
+  from?: string;
+  to?: string;
+  take?: number;
 };
 
 export type GetRunsParams = {
-skip?: number;
-take?: number;
+  skip?: number;
+  take?: number;
 };
 
 export type GetVersionHistoryByEntityTypeByEntityIdParams = {
-skip?: number;
-take?: number;
+  skip?: number;
+  take?: number;
 };
 
 export type GetWorkspacesParams = {
-filter?: string;
-skip?: number;
-take?: number;
+  filter?: string;
+  skip?: number;
+  take?: number;
 };
 
 export type GetWorkspacesByIdGroupsParams = {
-parentGroupId?: string;
+  parentGroupId?: string;
 };
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
