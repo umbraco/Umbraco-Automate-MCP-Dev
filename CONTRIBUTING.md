@@ -11,10 +11,12 @@ This repo builds `@umbraco-automate/mcp`, an MCP server for Umbraco Automate bui
 
 | Umbraco | Branches | Package version |
 |---------|----------|-----------------|
-| **18** | **`main` (releases), `dev` (integration)** | **18.x** |
-| 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x |
+| 19 | `main` (releases), `dev` (integration) | 19.x (npm `latest`) |
+| **18** | **`v18/main` (releases), `v18/dev` (integration)** | **18.x (npm `sts-18`)** |
+| 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x (npm `lts-17`) |
 
-Umbraco 17 work goes on `v17/dev` and never merges into `main`/`dev`.
+You're on the Umbraco 18 (short-term support) line. Feature branches come off `v18/dev` and never
+merge into `main`/`dev` or `v17/*`.
 
 ## Prerequisites
 
@@ -248,9 +250,9 @@ They aren't enabled by default. To use them, register them as hooks in your
 ## CI
 
 - `.github/workflows/test.yml` spins up SQL Server + a real Umbraco instance and runs the
-  integration suite per tool collection on every push/PR to `dev`/`main`.
+  integration suite per tool collection on every push/PR to `v18/dev`/`v18/main` (and `dev`/`main`).
 - `.github/workflows/release-tag.yml` tags `v<version>` and creates a GitHub Release whenever
-  `package.json`'s version changes on `main`.
+  `package.json`'s version changes on `v18/main`, never marked as the latest GitHub Release.
 - `.github/workflows/loop-dispatch.yml` forwards issue/PR label events to the shared loop
   routine. It needs the `LOOP_DISPATCH_FIRE_URL` and `LOOP_DISPATCH_TOKEN` repo secrets.
 
