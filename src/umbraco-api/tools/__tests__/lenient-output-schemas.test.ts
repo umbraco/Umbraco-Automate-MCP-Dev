@@ -1,4 +1,4 @@
-import { McpServer, type ToolCallback } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import {
@@ -6,7 +6,6 @@ import {
   getRegisteredOutputSchema,
   useDraft202012ToolSchemas,
   type ToolCollectionExport,
-  type ToolDefinition,
 } from "@umbraco-cms/mcp-server-sdk";
 import { collections } from "../../../collections.js";
 import { withLenientOutputSchemas } from "../lenient-output-schemas.js";
@@ -45,8 +44,7 @@ const catalogueItem = (field: Record<string, unknown>) => ({
 // Automate 17.5 / 18.5 added a field-visibility condition to every settings field.
 const visibleWhen = { key: "bodyMode", propertyName: "BodyMode", values: ["Html"] };
 
-const toolsOf = (collection: ToolCollectionExport): ToolDefinition<any, any>[] =>
-  collection.tools({});
+const toolsOf = (collection: ToolCollectionExport) => collection.tools({});
 
 const findTool = (collection: ToolCollectionExport, name: string) => {
   const tool = toolsOf(collection).find((t) => t.name === name);
@@ -69,10 +67,11 @@ async function connect(collection: ToolCollectionExport, payload: unknown = {}) 
         inputSchema: tool.inputSchema,
         outputSchema: getRegisteredOutputSchema(tool),
       },
-      (async () => ({
-        content: [{ type: "text", text: JSON.stringify(payload) }],
-        structuredContent: payload,
-      })) as unknown as ToolCallback<any>,
+      async () => ({
+        content: [{ type: "text" as const, text: JSON.stringify(payload) }],
+        // Payloads are deliberately arbitrary: the client-side validation is under test.
+        structuredContent: payload as Record<string, unknown>,
+      }),
     );
   }
   useDraft202012ToolSchemas(server);
@@ -202,7 +201,7 @@ describe("withLenientOutputSchemas", () => {
     await client.close();
 
     const webhookUrl = tools.find((t) => t.name === "get-automation-webhook-url");
-    expect((webhookUrl?.outputSchema?.properties as any)?.note?.description).toBe(
+    expect((webhookUrl?.outputSchema?.properties?.note as { description?: string } | undefined)?.description).toBe(
       "Present when the URL was derived rather than reported by Umbraco.",
     );
   });
