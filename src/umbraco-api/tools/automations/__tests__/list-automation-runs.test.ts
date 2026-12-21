@@ -1,9 +1,7 @@
 import {
   setupTestEnvironment,
   createMockRequestHandlerExtra,
-  createSnapshotResult,
   AutomationBuilder,
-  AutomationTestHelper,
   WorkspaceBuilder,
   TEST_ACTION_ALIAS,
   TEST_ACTION_SETTINGS,
