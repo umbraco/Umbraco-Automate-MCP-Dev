@@ -30,7 +30,7 @@ describe("test-connection", () => {
     // catalogue's connection-types listing is empty), so the "http" type used by the
     // builder is not registered. The tool's job is just to report the real outcome
     // accurately — a Failure status here reflects reality, not a broken tool.
-    const data = validateToolResponse(testConnectionTool, result) as any;
+    const data = validateToolResponse(testConnectionTool, result);
     expect(["Success", "Warning", "Failure"]).toContain(data.status);
     expect(data.status).toBe("Failure");
     expect(data.message).toContain("not registered");

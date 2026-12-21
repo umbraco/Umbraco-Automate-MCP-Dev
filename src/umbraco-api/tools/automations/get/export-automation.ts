@@ -13,7 +13,6 @@ import {
   CAPTURE_RAW_HTTP_RESPONSE,
   type ToolDefinition,
 } from "@umbraco-cms/mcp-server-sdk";
-import { z } from "zod";
 import type { getUmbracoAutomateManagementAPI } from "../../../api/generated/umbracoAutomateManagementApi.js";
 import {
   getAutomationsByIdExportParams,
