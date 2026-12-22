@@ -26,7 +26,7 @@ Mirrors the Umbraco CMS MCP's `v17/*` branches:
   (3.1) and `/umbraco/openapi/oauth2-redirect.html`.
 - `orval.config.ts` reads the spec from `UMBRACO_BASE_URL`, the same instance the target-major
   transformer queries, so `npm run generate` can't mix one install's spec with another's version.
-- The demo site is Umbraco.Cms 17.7.0, Umbraco.Automate 17.6.0, Clean 7.0.8. Give it its own database
+- The demo site is Umbraco.Cms 17.7.0, Umbraco.Automate 17.6.1, Clean 7.0.8. Give it its own database
   (e.g. `UmbracoDbV17`) - Umbraco can't migrate down, so never point it at a database a v18 site has
   used. To run it beside a v18 site, start it on other ports (e.g. 44321/52269).
 
@@ -308,7 +308,7 @@ the demo site plus `@modelcontextprotocol/inspector` pinned at `1.0.1`, as in th
   this package. The hosted library puts the signed-in user's token on its SDK client; a second,
   nested SDK copy under `mcp-dev` would send every CMS call without it. After bumping either,
   `npm ls @umbraco-cms/mcp-server-sdk` must show `deduped` under `mcp-dev`. Both release lines stay
-  on the same SDK version (`1.1.x`).
+  on the same SDK version (`1.3.x`).
 - Its collections are imported **on first use**, not at module scope (`umbraco-api/cms-collections-loader.ts`):
   importing them builds every CMS tool's schemas, and Cloudflare caps Worker startup at 1 s of CPU.
   `src/__tests__/startup-imports.test.ts` fails on a static import of `mcp-dev` in `worker.ts`.
