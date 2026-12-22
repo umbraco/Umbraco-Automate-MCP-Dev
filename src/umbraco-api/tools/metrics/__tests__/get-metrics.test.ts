@@ -37,7 +37,7 @@ describe("get-metrics", () => {
     const context = createMockRequestHandlerExtra();
 
     const result = await getMetricsTool.handler(
-      { workspaceId: "not-a-guid" } as any,
+      { workspaceId: "not-a-guid", from: undefined, to: undefined },
       context,
     );
 

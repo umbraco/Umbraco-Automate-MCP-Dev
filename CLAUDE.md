@@ -24,6 +24,8 @@ release; `main`/`dev` target Umbraco 19 and `v17/*` Umbraco 17 (LTS).
 ```bash
 npm run build          # Build with tsup
 npm run compile        # Type-check only
+npm run lint           # ESLint (flat config in eslint.config.js); CI fails on any lint error
+npm run lint:fix       # Apply ESLint auto-fixes
 npm run generate       # Generate API client from OpenAPI spec (Orval)
 npm run inspect        # Run MCP inspector
 npm run test           # Unit tests only
@@ -33,7 +35,11 @@ npm run test:all       # Both unit and eval tests
 
 **Single test:** `npm test -- --testPathPatterns=src/path/__tests__/file.test.ts`
 
-**Always use npm scripts** (`npm run compile`, `npm test`, `npm run build`) — never run `node`, `npx tsc`, or `jest` directly.
+**Always use npm scripts** (`npm run compile`, `npm run lint`, `npm test`, `npm run build`) — never run `node`, `npx tsc`, or `jest` directly.
+
+**After changing any code, run `npm run compile` and `npm run lint` and fix all errors before committing or reporting the task done.** Both run in CI (Build & Lint job) and block the PR.
+
+CI (`.github/workflows/test.yml`) runs the Jest suite in **Integration i/n** legs, each on its own runner with its own SQL Server and Umbraco, using `--shard`. `scripts/ci/jest-shard-sequencer.mjs` splits the files by the durations in `scripts/ci/jest-shard-timings.json` (refresh with `node scripts/ci/update-jest-shard-timings.mjs <run-id>`). The required `Test Suite` check is a gate job that fails unless every other job passed. Locally `npm test` is unchanged.
 
 ## Source Structure
 
@@ -268,7 +274,7 @@ the demo site plus `@modelcontextprotocol/inspector` pinned at `1.0.1`, as in th
   this package. The hosted library puts the signed-in user's token on its SDK client; a second,
   nested SDK copy under `mcp-dev` would send every CMS call without it. After bumping either,
   `npm ls @umbraco-cms/mcp-server-sdk` must show `deduped` under `mcp-dev`. Both release lines stay
-  on the same SDK version (`1.1.x`).
+  on the same SDK version (`1.3.x`).
 - Its collections are imported **on first use**, not at module scope (`umbraco-api/cms-collections-loader.ts`):
   importing them builds every CMS tool's schemas, and Cloudflare caps Worker startup at 1 s of CPU.
   `src/__tests__/startup-imports.test.ts` fails on a static import of `mcp-dev` in `worker.ts`.
