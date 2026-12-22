@@ -29,7 +29,7 @@ describe("get-connection", () => {
 
     // The connection was created with settings.apiKey — get-connection redacts any
     // settings field whose name matches a secret pattern (secret/password/token/apiKey/etc.)
-    const data = validateToolResponse(getConnectionTool, result) as any;
+    const data = validateToolResponse(getConnectionTool, result);
     expect(data.settings.apiKey).toBe("***REDACTED***");
     expect(data.settings.baseUrl).toBe("https://example.invalid");
 
