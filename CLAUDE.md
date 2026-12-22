@@ -274,7 +274,7 @@ the demo site plus `@modelcontextprotocol/inspector` pinned at `1.0.1`, as in th
   this package. The hosted library puts the signed-in user's token on its SDK client; a second,
   nested SDK copy under `mcp-dev` would send every CMS call without it. After bumping either,
   `npm ls @umbraco-cms/mcp-server-sdk` must show `deduped` under `mcp-dev`. Both release lines stay
-  on the same SDK version (`1.1.x`).
+  on the same SDK version (`1.3.x`).
 - Its collections are imported **on first use**, not at module scope (`umbraco-api/cms-collections-loader.ts`):
   importing them builds every CMS tool's schemas, and Cloudflare caps Worker startup at 1 s of CPU.
   `src/__tests__/startup-imports.test.ts` fails on a static import of `mcp-dev` in `worker.ts`.
