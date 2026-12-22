@@ -34,7 +34,12 @@ export const customInstance = async <T>(
   options?: RequestConfig
 ): Promise<HttpResponse<T> | T> => {
   const mergedConfig = { ...config, ...options };
-  return UmbracoManagementClient<T>(mergedConfig as any, mergedConfig as any);
+  // Orval always sets url and method; RequestConfig only marks them optional
+  // because the same type is reused for the options argument.
+  return UmbracoManagementClient<T>(
+    mergedConfig as RequestConfig & { url: string; method: string },
+    mergedConfig,
+  );
 };
 
 export default customInstance;
