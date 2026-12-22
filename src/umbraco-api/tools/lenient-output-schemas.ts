@@ -20,11 +20,14 @@
  * against a newer spec still accepts responses from older instances.
  */
 
-import type { ToolCollectionExport, ToolDefinition } from "@umbraco-cms/mcp-server-sdk";
+import type { ToolCollectionExport } from "@umbraco-cms/mcp-server-sdk";
 import { z } from "zod";
 
 type AnySchema = z.core.$ZodType;
-type Def = Record<string, any>;
+/** A schema def, read and copied generically by key. */
+type Def = z.core.$ZodTypeDef & Record<string, unknown>;
+/** A tool as a collection hands it out (the SDK leaves its schema types open). */
+type CollectionTool = ReturnType<ToolCollectionExport["tools"]>[number];
 
 const lenient = new WeakMap<AnySchema, AnySchema>();
 
@@ -64,21 +67,22 @@ function rebuild(schema: AnySchema): AnySchema {
         optionalIfAddedLater(key, loosen(value)),
       ]),
     );
-    next.catchall = def.catchall ? loosen(def.catchall) : z.unknown();
+    next.catchall = def.catchall ? loosen(def.catchall as AnySchema) : z.unknown();
   } else if (def.type === "lazy") {
     const getter = def.getter as () => AnySchema;
     next.getter = () => loosen(getter());
   }
   for (const key of SINGLE_CHILD_KEYS) {
-    if (def[key]) next[key] = loosen(def[key]);
+    if (def[key]) next[key] = loosen(def[key] as AnySchema);
   }
   for (const key of LIST_CHILD_KEYS) {
-    if (Array.isArray(def[key])) next[key] = def[key].map(loosen);
+    const children = def[key];
+    if (Array.isArray(children)) next[key] = (children as AnySchema[]).map(loosen);
   }
-  if (def.type === "tuple" && def.rest) next.rest = loosen(def.rest);
+  if (def.type === "tuple" && def.rest) next.rest = loosen(def.rest as AnySchema);
 
   // `parent` keeps the original's registry metadata (descriptions) on the copy.
-  return z.core.clone(schema, next as any, { parent: true });
+  return z.core.clone(schema, next, { parent: true });
 }
 
 /** Returns `schema` with every object in it open to unknown keys. */
@@ -91,7 +95,7 @@ export function loosen<T extends AnySchema>(schema: T): T {
   return result as T;
 }
 
-function withLenientOutputSchema(tool: ToolDefinition<any, any>): ToolDefinition<any, any> {
+function withLenientOutputSchema(tool: CollectionTool): CollectionTool {
   if (!tool.outputSchema) return tool;
   // Tools may give a raw shape, which the SDK would wrap in a closed z.object.
   const outputSchema =

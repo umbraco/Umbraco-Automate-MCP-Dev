@@ -1,23 +1,27 @@
-import { getUmbracoAutomateManagementAPI } from "../../../../api/generated/umbracoAutomateManagementApi.js";
-import { CAPTURE_RAW_HTTP_RESPONSE } from "@umbraco-cms/mcp-server-sdk";
+import {
+  getUmbracoAutomateManagementAPI,
+  type ConnectionItemResponseModel,
+  type PagedConnectionItemResponseModel,
+} from "../../../../api/generated/umbracoAutomateManagementApi.js";
+import { CAPTURE_RAW_HTTP_RESPONSE, type HttpResponse } from "@umbraco-cms/mcp-server-sdk";
 
 export class ConnectionTestHelper {
-  static async findByAlias(alias: string): Promise<any | undefined> {
+  static async findByAlias(alias: string): Promise<ConnectionItemResponseModel | undefined> {
     const client = getUmbracoAutomateManagementAPI();
-    const response: any = await client.getConnections(
+    const response = (await client.getConnections(
       { filter: alias, take: 100 },
       CAPTURE_RAW_HTTP_RESPONSE,
-    );
+    )) as HttpResponse<PagedConnectionItemResponseModel>;
     const items = response.data?.items ?? [];
-    return items.find((item: any) => item.alias === alias);
+    return items.find((item) => item.alias === alias);
   }
 
   static async cleanup(aliasPrefix: string): Promise<void> {
     const client = getUmbracoAutomateManagementAPI();
-    const response: any = await client.getConnections(
+    const response = (await client.getConnections(
       { filter: aliasPrefix, take: 100 },
       CAPTURE_RAW_HTTP_RESPONSE,
-    );
+    )) as HttpResponse<PagedConnectionItemResponseModel>;
     const items = response.data?.items ?? [];
     for (const item of items) {
       if (item.alias?.startsWith(aliasPrefix)) {
@@ -30,12 +34,12 @@ export class ConnectionTestHelper {
     }
   }
 
-  static normalizeIds(data: any): any {
+  static normalizeIds(data: unknown): unknown {
     if (Array.isArray(data)) {
       return data.map((item) => this.normalizeIds(item));
     }
     if (data && typeof data === "object") {
-      const normalized = { ...data };
+      const normalized: Record<string, unknown> = { ...data };
       if (normalized.id) {
         normalized.id = "00000000-0000-0000-0000-000000000000";
       }
