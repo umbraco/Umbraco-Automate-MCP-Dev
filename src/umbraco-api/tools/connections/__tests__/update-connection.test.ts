@@ -6,6 +6,10 @@ import {
 } from "./setup.js";
 import getConnectionTool from "../get/get-connection.js";
 import updateConnectionTool from "../put/update-connection.js";
+import type { z } from "zod";
+import type { getConnectionsByIdResponse } from "../../../api/generated/umbracoAutomateManagementApi.zod.js";
+
+type ConnectionResponse = z.infer<typeof getConnectionsByIdResponse>;
 
 const TEST_ALIAS = "_test_update_connection";
 
@@ -30,7 +34,7 @@ describe("update-connection", () => {
       { id: builder.getId() },
       context,
     );
-    const currentData = current.structuredContent as any;
+    const currentData = current.structuredContent as ConnectionResponse;
 
     const result = await updateConnectionTool.handler(
       {
@@ -47,7 +51,7 @@ describe("update-connection", () => {
     expect(createSnapshotResult(result, builder.getId())).toMatchSnapshot();
 
     const verify = await getConnectionTool.handler({ id: builder.getId() }, context);
-    const verifyData = verify.structuredContent as any;
+    const verifyData = verify.structuredContent as ConnectionResponse;
     expect(verifyData.name).toBe("_Test Update Connection Renamed");
     expect(verifyData.settings.baseUrl).toBe("https://example-updated.invalid");
   });

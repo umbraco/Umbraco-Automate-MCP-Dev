@@ -1,5 +1,5 @@
 import { getUmbracoAutomateManagementAPI } from "../../../../api/generated/umbracoAutomateManagementApi.js";
-import { CAPTURE_RAW_HTTP_RESPONSE } from "@umbraco-cms/mcp-server-sdk";
+import { CAPTURE_RAW_HTTP_RESPONSE, type ProblemDetails } from "@umbraco-cms/mcp-server-sdk";
 
 // This Umbraco instance's connection-types catalogue (GET /catalogue/connection-types)
 // is empty — no connection-type provider packages are installed. The connections API
@@ -12,9 +12,17 @@ export const TEST_CONNECTION_ALIAS = "_test_connection";
 export const TEST_CONNECTION_NAME = "_Test Connection";
 export const TEST_CONNECTION_TYPE = "http";
 
-interface ConnectionSettings {
+// A type alias (not an interface) so it fits the API's open `settings` record.
+type ConnectionSettings = {
   baseUrl: string;
   apiKey: string;
+};
+
+/** Raw POST /connections response; `headers` may be a plain record or a Fetch `Headers`. */
+interface CreateConnectionResponse {
+  status: number;
+  data?: ProblemDetails;
+  headers?: { get?: (name: string) => string | null; location?: string };
 }
 
 interface ConnectionModel {
@@ -64,10 +72,10 @@ export class ConnectionBuilder {
 
   async create(): Promise<this> {
     const client = getUmbracoAutomateManagementAPI();
-    const response: any = await client.postConnections(
-      this.model as any,
+    const response = (await client.postConnections(
+      this.model,
       CAPTURE_RAW_HTTP_RESPONSE,
-    );
+    )) as CreateConnectionResponse;
 
     if (response.status !== 201) {
       const errorBody = response.data?.detail || `HTTP ${response.status}`;

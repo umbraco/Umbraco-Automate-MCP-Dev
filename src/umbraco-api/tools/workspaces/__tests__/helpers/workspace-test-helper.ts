@@ -1,6 +1,6 @@
 import { getUmbracoAutomateManagementAPI } from "../../../../api/generated/umbracoAutomateManagementApi.js";
-import { CAPTURE_RAW_HTTP_RESPONSE, normalizeBaseUrl } from "@umbraco-cms/mcp-server-sdk";
-import type { WorkspaceItemResponseModel } from "../../../../api/generated/umbracoAutomateManagementApi.js";
+import { CAPTURE_RAW_HTTP_RESPONSE, normalizeBaseUrl, type HttpResponse } from "@umbraco-cms/mcp-server-sdk";
+import type { PagedWorkspaceItemResponseModel, WorkspaceItemResponseModel } from "../../../../api/generated/umbracoAutomateManagementApi.js";
 
 export class WorkspaceTestHelper {
   /** Swaps the instance's base URL for a placeholder so absolute URLs snapshot on any instance. */
@@ -11,10 +11,10 @@ export class WorkspaceTestHelper {
 
   static async findByAlias(alias: string): Promise<WorkspaceItemResponseModel | undefined> {
     const client = getUmbracoAutomateManagementAPI();
-    const response: any = await client.getWorkspaces(
+    const response = (await client.getWorkspaces(
       { filter: alias, skip: 0, take: 100 },
       CAPTURE_RAW_HTTP_RESPONSE
-    );
+    )) as HttpResponse<PagedWorkspaceItemResponseModel>;
     const items: WorkspaceItemResponseModel[] = response?.data?.items ?? [];
     return items.find((item) => item.alias === alias);
   }
@@ -22,10 +22,10 @@ export class WorkspaceTestHelper {
   /** Deletes every workspace whose alias starts with the given prefix. */
   static async cleanup(aliasPrefix: string): Promise<void> {
     const client = getUmbracoAutomateManagementAPI();
-    const response: any = await client.getWorkspaces(
+    const response = (await client.getWorkspaces(
       { filter: aliasPrefix, skip: 0, take: 100 },
       CAPTURE_RAW_HTTP_RESPONSE
-    );
+    )) as HttpResponse<PagedWorkspaceItemResponseModel>;
     const items: WorkspaceItemResponseModel[] = response?.data?.items ?? [];
     for (const item of items) {
       if (item.alias.startsWith(aliasPrefix)) {

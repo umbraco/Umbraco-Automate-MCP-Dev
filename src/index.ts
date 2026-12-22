@@ -52,7 +52,7 @@ import { withLenientOutputSchemas } from "./umbraco-api/tools/lenient-output-sch
 import { mcpClientManager } from "./umbraco-api/mcp-client.js";
 
 // Import MCP server chain configuration
-import { mcpServers } from "./config/mcp-servers.js";
+import { mcpServers, configureChainedServerAuth } from "./config/mcp-servers.js";
 
 // Import registries for tool filtering
 import {
@@ -105,6 +105,11 @@ if (clientId) {
   initializeUmbracoFetch({ baseUrl, clientId, clientSecret });
   setUmbracoBaseUrl(baseUrl);
 }
+
+// The chained CMS server authenticates with the same credentials. Its config can't read them
+// from process.env itself: it is evaluated before loadServerConfig() loads an --env file
+// (umbraco/Umbraco-Automate-MCP-Dev#125).
+configureChainedServerAuth({ baseUrl, clientId, clientSecret });
 
 // Create collection config loader with our registries
 const configLoader = createCollectionConfigLoader({
